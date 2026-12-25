@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson | Lumora</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/platform.css">
+  <link rel="stylesheet" href="../../css/context-course.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================== PLATFORM HEADER ======================== -->
+  <header class="platform-header">
+    <button class="lumora-sidebar-toggle" type="button" id="btn-toggle-sidebar" aria-label="Toggle course menu" aria-controls="lesson-sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6 L21 6 M3 12 L21 12 M3 18 L21 18" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <a href="../../index.html" class="platform-logo" aria-label="Lumora homepage">
+      <svg class="platform-logo-symbol" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="lessonLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E9B44C" />
+            <stop offset="100%" stop-color="#A9C7B5" />
+          </linearGradient>
+        </defs>
+        <path d="M4 26 L16 6 L28 26 L16 22 Z" fill="none" stroke="#173D35" stroke-width="2" />
+        <path d="M4 26 L16 6" fill="none" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+        <path d="M16 6 L28 26" fill="none" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+        <path d="M16 12 L16 8" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M16 20 L16 24" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 16 L8 16" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M20 16 L24 16" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 12 L9 9" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M20 12 L23 9" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 20 L9 23" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M20 20 L23 23" stroke="url(#lessonLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="16" cy="16" r="2.5" fill="#173D35" />
+      </svg>
+      <span class="platform-logo-text">Lumora</span>
+    </a>
+
+    <div class="platform-breadcrumbs" id="lesson-breadcrumbs">
+      <a href="../../index.html#home">Home</a>
+      <span class="platform-breadcrumb-separator">/</span>
+      <span id="breadcrumb-course-title">Context Engineering</span>
+      <span class="platform-breadcrumb-separator">/</span>
+      <span class="platform-breadcrumb-current" id="breadcrumb-lesson-title">Lesson</span>
+    </div>
+  </header>
+
+  <!-- ======================== LESSON WORKSPACE ======================== -->
+  <div class="lesson-workspace" id="lesson-workspace">
+
+    <!-- Sidebar -->
+    <aside class="lesson-sidebar" id="lesson-sidebar">
+      <div class="lesson-sidebar-header">
+        <div class="lesson-sidebar-course-title" id="sidebar-course-title">Context Engineering</div>
+        <div class="lesson-sidebar-course-progress" id="sidebar-course-progress">0% complete</div>
+      </div>
+      <ul class="lesson-sidebar-list" id="lesson-sidebar-list">
+        <!-- Lesson items injected by JavaScript -->
+      </ul>
+    </aside>
+
+    <div class="lesson-sidebar-backdrop" id="lesson-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main class="lesson-main">
+
+      <!-- Progress Header -->
+      <div class="lesson-progress-header" id="lesson-progress-header">
+        <div class="lesson-progress-info">
+          <span class="lesson-progress-title" id="lesson-progress-title">Lesson 01</span>
+          <div class="lesson-progress-bar-container">
+            <div class="lesson-progress-bar">
+              <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+            </div>
+            <span class="lesson-progress-text" id="lesson-progress-text">Stage 1 of 7</span>
+          </div>
+        </div>
+        <a href="dashboard.html" class="lumora-btn lumora-btn--outline lumora-btn--small">Course Dashboard</a>
+      </div>
+
+      <!-- Stage Content -->
+      <div class="lesson-stage-content" id="lesson-stage-content">
+        <!-- Stage content rendered by JavaScript -->
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="lesson-bottom-nav" id="lesson-bottom-nav">
+        <button type="button" class="lumora-btn lumora-btn--outline" id="btn-back">← Back</button>
+        <button type="button" class="lumora-btn lumora-btn--primary" id="btn-next">Next Stage →</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../../js/lesson-engine.js"></script>
+  <script src="../../js/context-widgets.js"></script>
+  <script src="data/module-1.js"></script>
+  <script src="data/module-2.js"></script>
+  <script src="data/module-3.js"></script>
+  <script src="data/module-4.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="../../js/lesson-page.js"></script>
+  <script>
+    LUMORA_PAGE.init();
+  </script>
+
+</body>
+</html>

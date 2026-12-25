@@ -86,6 +86,20 @@ const LUMORA = (function () {
       data[courseSlug].lessons[lessonId].currentStage = stageIndex;
       data[courseSlug].lessons[lessonId].lastAccessed = new Date().toISOString();
       storage.set(data);
+    },
+    saveLessonState: function (courseSlug, lessonId, patch) {
+      const data = storage.get();
+      if (!data[courseSlug]) data[courseSlug] = { lessons: {} };
+      if (!data[courseSlug].lessons) data[courseSlug].lessons = {};
+      const existing = data[courseSlug].lessons[lessonId] || {
+        completed: false,
+        currentStage: 0,
+        lastAccessed: new Date().toISOString()
+      };
+      Object.assign(existing, patch || {});
+      existing.lastAccessed = new Date().toISOString();
+      data[courseSlug].lessons[lessonId] = existing;
+      storage.set(data);
     }
   };
 
@@ -98,6 +112,9 @@ const LUMORA = (function () {
     courseSlug: config.courseSlug,
     lessonId: null,
     challengeState: { lessonId: null, passed: false, checked: false, answer: '', message: '' },
+    stageStates: {},
+    gateStates: {},
+    customStageTypes: {},
 
     init: function (lessonId, lessonData) {
       // Prefer the course defined in lesson data over URL parsing
@@ -110,6 +127,8 @@ const LUMORA = (function () {
 
       const stages = (lessonData && lessonData.stages) ? lessonData.stages : [];
       const saved = storage.getLessonProgress(this.courseSlug, lessonId);
+      this.stageStates = (saved && saved.stageStates) ? saved.stageStates : {};
+      this.gateStates = (saved && saved.gateStates) ? saved.gateStates : {};
       let startIndex = saved ? saved.currentStage : 0;
       if (!startIndex || startIndex < 0 || startIndex >= stages.length || (saved && saved.completed)) {
         startIndex = 0;
@@ -132,6 +151,91 @@ const LUMORA = (function () {
       return !!(this.challengeState &&
         this.challengeState.lessonId === this.lessonId &&
         this.challengeState.passed);
+    },
+
+    registerStageType: function (type, definition) {
+      if (!type || !definition) return;
+      this.customStageTypes[type] = definition;
+    },
+
+    getStageState: function (index) {
+      return this.stageStates[index];
+    },
+
+    setStageState: function (index, state) {
+      this.stageStates[index] = state;
+      this.persistStageState();
+    },
+
+    updateStageState: function (index, patch) {
+      this.stageStates[index] = Object.assign({}, this.stageStates[index] || {}, patch || {});
+      this.persistStageState();
+      return this.stageStates[index];
+    },
+
+    persistStageState: function () {
+      if (!this.lessonId) return;
+      storage.saveLessonState(this.courseSlug, this.lessonId, {
+        currentStage: this.currentStageIndex,
+        stageStates: this.stageStates,
+        gateStates: this.gateStates
+      });
+    },
+
+    isStageGated: function (stage) {
+      if (!stage) return false;
+      if (stage.type === 'challenge') return stage.gate !== false;
+      return stage.gate === true;
+    },
+
+    isStageGatePassed: function (index) {
+      const stages = (this.currentLessonData && this.currentLessonData.stages) ? this.currentLessonData.stages : [];
+      const stage = stages[index];
+      if (!this.isStageGated(stage)) return true;
+      if (stage.type === 'challenge') return this.isChallengePassed();
+      return !!(this.gateStates && this.gateStates[index]);
+    },
+
+    setStageGate: function (index, passed) {
+      const stages = (this.currentLessonData && this.currentLessonData.stages) ? this.currentLessonData.stages : [];
+      if (!stages[index]) return;
+      if (passed) {
+        this.gateStates[index] = true;
+      } else {
+        delete this.gateStates[index];
+      }
+      this.persistStageState();
+      this.updateNextButtonState();
+      return !!passed;
+    },
+
+    getPendingGate: function () {
+      const stages = (this.currentLessonData && this.currentLessonData.stages) ? this.currentLessonData.stages : [];
+      for (let i = 0; i < stages.length; i++) {
+        const stage = stages[i];
+        if (this.isStageGated(stage) && !this.isStageGatePassed(i)) {
+          return { index: i, stage: stage, isChallenge: stage.type === 'challenge' };
+        }
+      }
+      return null;
+    },
+
+    guardPendingGates: function () {
+      const pending = this.getPendingGate();
+      if (!pending) return false;
+      if (pending.isChallenge) {
+        window.alert('Check your challenge answer correctly before completing this lesson.');
+      } else {
+        window.alert(pending.stage.gateMessage || 'Complete the required activity before finishing this lesson.');
+      }
+      this.updateNextButtonState();
+      return true;
+    },
+
+    getGateLockMessage: function (stage) {
+      if (!stage) return '';
+      if (stage.type === 'challenge') return 'Check your answer correctly before continuing';
+      return stage.lockMessage || stage.gateMessage || 'Complete this activity before continuing';
     },
 
     escapeHtml: function (value) {
@@ -301,19 +405,28 @@ const LUMORA = (function () {
       };
     },
 
-    updateChallengeNextButton: function () {
+    updateNextButtonState: function () {
       const stages = (this.currentLessonData && this.currentLessonData.stages) ? this.currentLessonData.stages : [];
       const stage = stages[this.currentStageIndex];
       const btnNext = document.getElementById('btn-next');
-      if (!stage || stage.type !== 'challenge' || !btnNext) return;
-
-      const passed = this.isChallengePassed();
-      btnNext.disabled = !passed;
-      if (passed) {
+      if (!stage || !btnNext) return;
+      if (stage.type === 'complete') {
+        btnNext.disabled = true;
         btnNext.removeAttribute('title');
-      } else {
-        btnNext.title = 'Check your answer correctly before continuing';
+        return;
       }
+
+      const locked = this.isStageGated(stage) && !this.isStageGatePassed(this.currentStageIndex);
+      btnNext.disabled = locked;
+      if (locked) {
+        btnNext.title = this.getGateLockMessage(stage);
+      } else {
+        btnNext.removeAttribute('title');
+      }
+    },
+
+    updateChallengeNextButton: function () {
+      this.updateNextButtonState();
     },
 
     // Navigate to a specific stage index
@@ -323,15 +436,10 @@ const LUMORA = (function () {
       if (index < 0) index = 0;
       if (index >= stages.length) index = stages.length - 1;
       const targetStage = stages[index];
-      const challengeInfo = this.getChallengeStageInfo();
 
-      // Entering the completion stage marks the lesson complete only if the challenge was passed
+      // Entering the completion stage marks the lesson complete only when all gates pass
       if (targetStage && targetStage.type === 'complete') {
-        if (challengeInfo.exists && !this.isChallengePassed()) {
-          window.alert('Check your challenge answer correctly before completing this lesson.');
-          this.updateChallengeNextButton();
-          return;
-        }
+        if (this.guardPendingGates()) return;
         this.currentStageIndex = index;
         this.completeLesson(100);
         return;
@@ -352,12 +460,7 @@ const LUMORA = (function () {
 
     // Mark current lesson complete
     completeLesson: function (score) {
-      const challengeInfo = this.getChallengeStageInfo();
-      if (challengeInfo.exists && !this.isChallengePassed()) {
-        window.alert('Check your challenge answer correctly before completing this lesson.');
-        this.updateChallengeNextButton();
-        return;
-      }
+      if (this.guardPendingGates()) return;
       storage.markLessonComplete(this.courseSlug, this.lessonId, score);
       this.render();
     },
@@ -408,8 +511,8 @@ const LUMORA = (function () {
 
       if (btnBack) btnBack.disabled = isFirst;
       if (btnNext) {
-        const challengeLocked = stage.type === 'challenge' && !this.isChallengePassed();
-        btnNext.disabled = isCompleteStage || challengeLocked;
+        const gateLocked = this.isStageGated(stage) && !this.isStageGatePassed(this.currentStageIndex);
+        btnNext.disabled = isCompleteStage || gateLocked;
         if (isCompleteStage) {
           btnNext.textContent = 'Lesson Completed';
         } else if (isLast) {
@@ -417,8 +520,8 @@ const LUMORA = (function () {
         } else {
           btnNext.textContent = 'Next Stage';
         }
-        if (challengeLocked) {
-          btnNext.title = 'Check your answer correctly before continuing';
+        if (gateLocked) {
+          btnNext.title = this.getGateLockMessage(stage);
         } else {
           btnNext.removeAttribute('title');
         }
@@ -432,6 +535,13 @@ const LUMORA = (function () {
     },
 
     renderStageContent: function (stage) {
+      const customType = this.customStageTypes[stage.type];
+      if (customType) {
+        return typeof customType.render === 'function'
+          ? customType.render.call(this, stage, this)
+          : '<div class="lumora-empty-state"><p>Stage content not available.</p></div>';
+      }
+
       switch (stage.type) {
         case 'discover': return this.renderDiscover(stage);
         case 'understand': return this.renderUnderstand(stage);
@@ -449,8 +559,8 @@ const LUMORA = (function () {
     renderDiscover: function (s) {
       return `
         <div class="lumora-stage lumora-stage--discover">
-          <div class="lumora-stage-badge">Stage 1 — Discover</div>
-          <h2 class="lumora-stage-title">${s.title}</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 1 — Discover'}</div>
+          <h2 class="lumora-stage-title">${s.heading || s.title}</h2>
           <div class="lumora-stage-grid">
             <div class="lumora-discover-problem">
               <h3>The Problem</h3>
@@ -490,8 +600,8 @@ const LUMORA = (function () {
 
       return `
         <div class="lumora-stage lumora-stage--understand">
-          <div class="lumora-stage-badge">Stage 2 — Understand</div>
-          <h2 class="lumora-stage-title">${s.title}</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 2 — Understand'}</div>
+          <h2 class="lumora-stage-title">${s.heading || s.title}</h2>
           <div class="lumora-understand-content">
             ${paragraphsHtml}
             ${diagramsHtml}
@@ -523,8 +633,8 @@ const LUMORA = (function () {
 
       return `
         <div class="lumora-stage lumora-stage--explore">
-          <div class="lumora-stage-badge">Stage 3 — Explore</div>
-          <h2 class="lumora-stage-title">${s.title}</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 3 — Explore'}</div>
+          <h2 class="lumora-stage-title">${s.heading || s.title}</h2>
           <p class="lumora-stage-intro">${s.intro}</p>
           <div class="lumora-explore-grid">
             ${comparisonsHtml}
@@ -552,8 +662,8 @@ const LUMORA = (function () {
 
       return `
         <div class="lumora-stage lumora-stage--learn">
-          <div class="lumora-stage-badge">Stage 4 — Learn</div>
-          <h2 class="lumora-stage-title">${s.title}</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 4 — Learn'}</div>
+          <h2 class="lumora-stage-title">${s.heading || s.title}</h2>
           ${tabsHtml}
           ${panelsHtml}
         </div>
@@ -575,8 +685,8 @@ const LUMORA = (function () {
 
       return `
         <div class="lumora-stage lumora-stage--experiment">
-          <div class="lumora-stage-badge">Stage 5 — Experiment</div>
-          <h2 class="lumora-stage-title">${s.title}</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 5 — Experiment'}</div>
+          <h2 class="lumora-stage-title">${s.heading || s.title}</h2>
           <p class="lumora-stage-intro">${s.intro}</p>
           <form class="lumora-prompt-builder" id="prompt-builder-form" novalidate>
             ${fieldsHtml}
@@ -610,17 +720,17 @@ const LUMORA = (function () {
 
       return `
         <div class="lumora-stage lumora-stage--challenge">
-          <div class="lumora-stage-badge">Stage 6 — Challenge</div>
-          <h2 class="lumora-stage-title">${s.title}</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 6 — Challenge'}</div>
+          <h2 class="lumora-stage-title">${s.heading || s.title}</h2>
           <div class="lumora-challenge-card">
             <p class="lumora-challenge-instruction">${s.instruction}</p>
             ${s.weakPrompt ? `
             <div class="lumora-challenge-weak">
-              <span class="lumora-challenge-weak-label">Weak prompt</span>
+              <span class="lumora-challenge-weak-label">${this.escapeHtml(s.weakLabel || 'Weak prompt')}</span>
               <p class="lumora-prompt-text">"${s.weakPrompt}"</p>
             </div>
             ` : ''}
-            <textarea id="challenge-input" class="lumora-challenge-input" placeholder="Type your improved prompt here..." rows="6">${savedAnswer}</textarea>
+            <textarea id="challenge-input" class="lumora-challenge-input" placeholder="${this.escapeHtml(s.placeholder || 'Type your improved prompt here...')}" rows="6">${savedAnswer}</textarea>
             <div class="lumora-challenge-hint">
               <button type="button" class="lumora-btn lumora-btn--outline lumora-btn--small" id="btn-show-hint">Show Hint</button>
               <div id="challenge-hint" class="lumora-hint-content" hidden>${s.hint}</div>
@@ -656,8 +766,8 @@ const LUMORA = (function () {
 
       return `
         <div class="lumora-stage lumora-stage--complete">
-          <div class="lumora-stage-badge">Stage 7 — Complete</div>
-          <h2 class="lumora-stage-title">Lesson Complete!</h2>
+          <div class="lumora-stage-badge">${s.badge || 'Stage 7 — Complete'}</div>
+          <h2 class="lumora-stage-title">${s.heading || 'Lesson Complete!'}</h2>
           <div class="lumora-completion-card">
             <div class="lumora-completion-stats">
               <div class="lumora-stat">
@@ -875,6 +985,12 @@ const LUMORA = (function () {
         };
       }
 
+      // Custom stage renderers (registered through LUMORA.registerStageType)
+      const customType = this.customStageTypes[stage.type];
+      if (customType && typeof customType.init === 'function') {
+        customType.init.call(this, stage, this);
+      }
+
       // Bottom navigation
       const btnBack = document.getElementById('btn-back');
       const btnNext = document.getElementById('btn-next');
@@ -961,6 +1077,9 @@ const LUMORA = (function () {
     engine: engine,
     init: function (lessonId, lessonData) {
       engine.init(lessonId, lessonData);
+    },
+    registerStageType: function (type, definition) {
+      engine.registerStageType(type, definition);
     }
   };
 })();
