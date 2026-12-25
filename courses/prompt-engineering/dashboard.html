@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Engineering — Course Dashboard | Lumora</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/platform.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================== PLATFORM HEADER ======================== -->
+  <header class="platform-header">
+    <a href="../../index.html" class="platform-logo" aria-label="Lumora homepage">
+      <svg class="platform-logo-symbol" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="dashLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E9B44C" />
+            <stop offset="100%" stop-color="#A9C7B5" />
+          </linearGradient>
+        </defs>
+        <path d="M4 26 L16 6 L28 26 L16 22 Z" fill="none" stroke="#173D35" stroke-width="2" />
+        <path d="M4 26 L16 6" fill="none" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+        <path d="M16 6 L28 26" fill="none" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+        <path d="M16 12 L16 8" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M16 20 L16 24" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 16 L8 16" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M20 16 L24 16" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 12 L9 9" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M20 12 L23 9" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 20 L9 23" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M20 20 L23 23" stroke="url(#dashLogoGrad)" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="16" cy="16" r="2.5" fill="#173D35" />
+      </svg>
+      <span class="platform-logo-text">Lumora</span>
+    </a>
+
+    <div class="platform-breadcrumbs">
+      <a href="../../index.html#home">Home</a>
+      <span class="platform-breadcrumb-separator">/</span>
+      <span class="platform-breadcrumb-current">Prompt Engineering</span>
+    </div>
+  </header>
+
+  <!-- ======================== COURSE DASHBOARD ======================== -->
+  <div class="platform-container">
+    <section class="course-dashboard">
+
+      <!-- Course Hero -->
+      <div class="dashboard-hero">
+        <h1>Prompt Engineering</h1>
+        <p>Learn to write clear, structured instructions that produce more useful AI responses.</p>
+        <div class="dashboard-meta">
+          <span id="dashboard-course-level">Level: Beginner</span>
+          <span class="dashboard-meta-sep" aria-hidden="true">•</span>
+          <span id="dashboard-course-size">16 lessons · 4 modules</span>
+          <span class="dashboard-meta-sep" aria-hidden="true">•</span>
+          <span id="dashboard-course-time">4–6 hours</span>
+        </div>
+      </div>
+
+      <!-- Progress Card -->
+      <div class="dashboard-progress-card">
+        <div class="dashboard-progress-header">
+          <span class="dashboard-progress-title">Your Progress</span>
+          <span class="dashboard-progress-percent" id="dashboard-progress-percent">0%</span>
+        </div>
+        <div class="dashboard-progress-bar">
+          <div class="dashboard-progress-fill" id="dashboard-progress-fill"></div>
+        </div>
+        <div class="dashboard-progress-stats">
+          <span><strong id="dashboard-lessons-completed">0</strong> of <strong id="dashboard-lessons-total">16</strong> lessons completed</span>
+        </div>
+      </div>
+
+      <!-- Lessons List -->
+      <section class="dashboard-lessons">
+        <h2 class="dashboard-section-title">
+          Lessons
+          <span class="dashboard-lesson-count" id="dashboard-lesson-count">16 lessons</span>
+        </h2>
+        <div class="dashboard-lesson-list" id="dashboard-lesson-list">
+          <!-- Lesson items will be injected by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Continue Learning -->
+      <section class="dashboard-continue" id="dashboard-continue" hidden>
+        <h2>Continue Learning</h2>
+        <p id="dashboard-continue-text">Pick up where you left off.</p>
+        <a href="#" class="btn btn-primary" id="btn-continue-learning">Start Lesson</a>
+      </section>
+
+    </section>
+  </div>
+
+  <script src="../../js/lesson-engine.js"></script>
+  <script src="data/module-1.js"></script>
+  <script src="data/module-2.js"></script>
+  <script src="data/module-3.js"></script>
+  <script src="data/module-4.js"></script>
+  <script src="data/lessons.js"></script>
+  <script>
+    // ------------------------------------------------------------------
+    // Dashboard initialization
+    // ------------------------------------------------------------------
+    (function () {
+      'use strict';
+
+      const course = LUMORA_LESSONS.course;
+      const courseSlug = course.id;
+      const lessons = LUMORA_LESSONS.lessons;
+      const modules = course.modules || [];
+      const lessonIds = Object.keys(lessons);
+      const totalLessons = lessonIds.length;
+
+      const lessonListEl = document.getElementById('dashboard-lesson-list');
+      const progressFill = document.getElementById('dashboard-progress-fill');
+      const progressPercent = document.getElementById('dashboard-progress-percent');
+      const lessonsCompleted = document.getElementById('dashboard-lessons-completed');
+      const lessonsTotal = document.getElementById('dashboard-lessons-total');
+      const lessonCount = document.getElementById('dashboard-lesson-count');
+      const courseLevel = document.getElementById('dashboard-course-level');
+      const courseSize = document.getElementById('dashboard-course-size');
+      const courseTime = document.getElementById('dashboard-course-time');
+      const courseTitle = document.querySelector('.dashboard-hero h1');
+      const courseDescription = document.querySelector('.dashboard-hero p');
+      const continueSection = document.getElementById('dashboard-continue');
+      const continueText = document.getElementById('dashboard-continue-text');
+      const continueBtn = document.getElementById('btn-continue-learning');
+
+      if (courseTitle) courseTitle.textContent = course.title;
+      if (courseDescription) courseDescription.textContent = course.description;
+      if (courseLevel) courseLevel.textContent = 'Level: ' + (course.level || '');
+      if (courseSize) courseSize.textContent = totalLessons + ' lessons · ' + modules.length + ' modules';
+      if (courseTime) courseTime.textContent = course.estimatedTime || '';
+
+      // Progress across the whole course (all lessons count toward the total)
+      const progress = LUMORA.storage.getCourseProgress(courseSlug, totalLessons);
+
+      progressFill.style.width = progress.percent + '%';
+      progressPercent.textContent = progress.percent + '%';
+      lessonsCompleted.textContent = progress.completed;
+      lessonsTotal.textContent = totalLessons;
+      lessonCount.textContent = totalLessons + ' lessons';
+
+      let lessonHtml = '';
+      let resumeLesson = null;
+      let resumeInProgress = false;
+
+      modules.forEach((module) => {
+        const moduleLessons = (module.lessons || []).filter((id) => lessons[id]);
+        const moduleCompleted = moduleLessons.filter((id) => {
+          const lesson = lessons[id];
+          const saved = LUMORA.storage.getLessonProgress(courseSlug, id);
+          return lesson && lesson.available === true && saved && saved.completed;
+        }).length;
+
+        lessonHtml += `
+          <div class="dashboard-module-section">
+            <h3 class="dashboard-module-title">
+              <span>Module ${module.number}: ${module.title}</span>
+              <span class="dashboard-module-progress">${moduleCompleted} of ${moduleLessons.length} complete</span>
+            </h3>
+            <p class="dashboard-module-description">${module.description}</p>
+            <div class="dashboard-lesson-list">
+        `;
+
+        moduleLessons.forEach((lessonId) => {
+          const lesson = lessons[lessonId];
+          const available = lesson.available === true;
+          const saved = LUMORA.storage.getLessonProgress(courseSlug, lessonId);
+          const isCompleted = available && saved && saved.completed;
+          const isInProgress = available && saved && !saved.completed && saved.currentStage > 0;
+
+          if (available && !isCompleted) {
+            if (isInProgress && !resumeInProgress) {
+              resumeLesson = lessonId;
+              resumeInProgress = true;
+            } else if (!resumeLesson) {
+              resumeLesson = lessonId;
+            }
+          }
+
+          let statusText = 'Not Started';
+          let stateClass = '';
+          if (!available) {
+            statusText = 'Coming Soon';
+            stateClass = 'dashboard-lesson-item--upcoming';
+          } else if (isCompleted) {
+            statusText = 'Completed';
+            stateClass = 'dashboard-lesson-item--completed';
+          } else if (isInProgress) {
+            statusText = 'In Progress';
+            stateClass = 'dashboard-lesson-item--active';
+          } else {
+            statusText = 'Not Started';
+            stateClass = 'dashboard-lesson-item--available';
+          }
+
+          const content = `
+            <div class="dashboard-lesson-info">
+              <span class="dashboard-lesson-number">${lessonId.replace('lesson-', '')}</span>
+              <div>
+                <div class="dashboard-lesson-title">${lesson.title}</div>
+                <div class="dashboard-lesson-time">${lesson.estimatedTime}</div>
+              </div>
+            </div>
+            <span class="dashboard-lesson-status">${statusText}</span>
+          `;
+
+          if (available) {
+            lessonHtml += `
+              <a href="lesson.html?id=${lessonId}" class="dashboard-lesson-item ${stateClass}" data-lesson-id="${lessonId}">
+                ${content}
+              </a>
+            `;
+          } else {
+            lessonHtml += `
+              <div class="dashboard-lesson-item ${stateClass}" data-lesson-id="${lessonId}" aria-disabled="true">
+                ${content}
+              </div>
+            `;
+          }
+        });
+
+        lessonHtml += `</div></div>`;
+      });
+
+      lessonListEl.innerHTML = lessonHtml;
+
+      if (resumeLesson) {
+        continueSection.hidden = false;
+        continueBtn.href = 'lesson.html?id=' + resumeLesson;
+        continueBtn.textContent = resumeInProgress ? 'Resume Lesson' : 'Start Lesson';
+        continueText.textContent = resumeInProgress
+          ? 'Pick up where you left off.'
+          : 'Begin with the first available lesson.';
+      } else {
+        continueSection.hidden = true;
+      }
+    })();
+  </script>
+
+</body>
+</html>

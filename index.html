@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumora — Learn to Work with AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================== SECTION 1: NAVIGATION BAR ======================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Lumora homepage">
+        <svg class="logo-symbol" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E9B44C" />
+              <stop offset="100%" stop-color="#A9C7B5" />
+            </linearGradient>
+          </defs>
+          <!-- Open book base -->
+          <path d="M4 26 L16 6 L28 26 L16 22 Z" fill="none" stroke="#173D35" stroke-width="2" />
+          <path d="M4 26 L16 6" fill="none" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+          <path d="M16 6 L28 26" fill="none" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+          <!-- Sunburst rays emerging from center -->
+          <path d="M16 12 L16 8" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M16 20 L16 24" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 16 L8 16" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M20 16 L24 16" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 12 L9 9" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M20 12 L23 9" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 20 L9 23" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M20 20 L23 23" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Center knowledge circle -->
+          <circle cx="16" cy="16" r="2.5" fill="#173D35" />
+        </svg>
+        <span class="logo-text">Lumora</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="main-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6 L21 6 M3 12 L21 12 M3 18 L21 18" stroke="#173D35" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#why-lumora">Why Lumora</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses" class="nav-btn">Start Learning</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================== SECTION 2: HERO ======================== -->
+  <section class="hero" id="home" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-kicker">Practical AI Engineering</span>
+        <h1 id="hero-heading" class="hero-title">Don&rsquo;t just use AI.<br>Learn to work with it.</h1>
+        <p class="hero-description">Master practical AI skills, from writing better prompts to building intelligent automated workflows.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">Explore Courses</a>
+          <a href="#why-lumora" class="btn btn-secondary">See the Difference</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Illustration: Question -> Context -> Intelligence -> Result -->
+        <div class="illustration-wrap">
+          <div class="light-ray ray-1"></div>
+          <div class="light-ray ray-2"></div>
+          <div class="light-ray ray-3"></div>
+
+          <!-- Step 1: Question -->
+          <div class="prompt-step step-1">
+            <div class="step-badge">01</div>
+            <div class="prompt-card card-basic">
+              <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 2 L3 8 L10 14 L17 8 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+                <path d="M10 8 L10 2" stroke="#173D35" stroke-width="1.5" />
+                <path d="M7 8 L10 11 L13 8" stroke="#173D35" stroke-width="1.5" fill="none" />
+              </svg>
+              <p class="prompt-text">"Teach me AI"</p>
+            </div>
+            <span class="step-label">Question</span>
+          </div>
+
+          <!-- Step 2: Context -->
+          <div class="prompt-step step-2">
+            <div class="step-badge">02</div>
+            <div class="prompt-card card-context">
+              <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 10 L10 5 L15 10 L10 15 Z" fill="#E9B44C" />
+                <path d="M10 5 L10 15 M5 10 L15 10" stroke="#173D35" stroke-width="1" />
+              </svg>
+              <p class="prompt-text">Add background &amp; constraints</p>
+            </div>
+            <span class="step-label">Context</span>
+          </div>
+
+          <!-- Step 3: Intelligence -->
+          <div class="prompt-step step-3">
+            <div class="step-badge">03</div>
+            <div class="prompt-card card-intelligence">
+              <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="6" fill="none" stroke="#173D35" stroke-width="1.5" />
+                <path d="M10 4 L10 16 M4 10 L16 10" stroke="#A9C7B5" stroke-width="1" stroke-dasharray="4" />
+                <circle cx="10" cy="10" r="1.5" fill="#E9B44C" />
+              </svg>
+              <p class="prompt-text">AI processes with structure</p>
+            </div>
+            <span class="step-label">Intelligence</span>
+          </div>
+
+          <!-- Step 4: Result -->
+          <div class="prompt-step step-4">
+            <div class="step-badge">04</div>
+            <div class="prompt-card card-result">
+              <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M8 6 L12 6 L12 14 L8 14 Z" fill="#F8F4E8" stroke="#173D35" stroke-width="1" />
+                <path d="M8 10 L12 10 M10 6 L10 14" stroke="#173D35" stroke-width="1" />
+                <path d="M9 12 L11 12 L10 14 Z" fill="#E9B44C" />
+              </svg>
+              <p class="prompt-text">Clear, useful answer</p>
+            </div>
+            <span class="step-label">Result</span>
+          </div>
+
+          <!-- Connecting lines between steps -->
+          <line class="connector conn-1" x1="130" y1="140" x2="190" y2="140" />
+          <line class="connector conn-2" x1="330" y1="140" x2="390" y2="140" />
+          <line class="connector conn-3" x1="530" y1="140" x2="590" y2="140" />
+
+          <div class="illustration-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 3: EXPLORE COURSES ======================== -->
+  <section class="courses" id="courses" aria-labelledby="courses-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Learning Paths</span>
+        <h2 id="courses-heading" class="section-title">Explore Learning Paths</h2>
+        <p class="section-description">Build practical AI skills, one concept at a time.</p>
+      </div>
+
+      <div class="course-grid">
+        <!-- Course 1: Prompt Engineering -->
+        <article class="course-card accent-prompt">
+          <div class="course-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2 L6 2 L2 6 L2 18 L6 22 L14 22 L18 18 L18 6 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M14 2 L18 6 M14 22 L18 18 M6 2 L2 6 M6 22 L2 18" stroke="#173D35" stroke-width="1.5" />
+              <path d="M10 12 L14 12 M10 15 L14 15 M10 18 L14 18" stroke="#173D35" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Prompt Engineering</h3>
+            <p class="course-description">Learn to write clear, structured instructions that produce more useful AI responses.</p>
+            <span class="course-level">Level: Beginner</span>
+            <span class="course-meta">16 lessons · 4 modules · 4–6 hours</span>
+            <a href="courses/prompt-engineering/dashboard.html" class="course-link">Explore Lessons <span class="arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+        <!-- Course 2: Context Engineering (Coming Soon - no link) -->
+        <article class="course-card accent-context">
+          <div class="course-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3 L21 3 L21 21 L3 21 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M12 3 L12 21 M3 12 L21 12" stroke="#A9C7B5" stroke-width="1" stroke-dasharray="4" />
+              <circle cx="12" cy="12" r="3" fill="#E9B44C" />
+            </svg>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Context Engineering</h3>
+            <p class="course-description">Learn how to provide the right information, background and constraints to AI systems.</p>
+            <span class="course-level coming-soon">Coming Soon</span>
+            <a href="#" class="course-link disabled" aria-disabled="true">Explore Lessons <span class="arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+        <!-- Course 3: MCP (Coming Soon - no link) -->
+        <article class="course-card accent-mcp">
+          <div class="course-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 L2 12 L12 22 L22 12 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M12 2 L12 22 M2 12 L22 12" stroke="#173D35" stroke-width="1" stroke-dasharray="4" />
+              <circle cx="12" cy="12" r="1.5" fill="#E9B44C" />
+              <circle cx="6" cy="6" r="1" fill="#A9C7B5" />
+              <circle cx="18" cy="6" r="1" fill="#A9C7B5" />
+              <circle cx="6" cy="18" r="1" fill="#A9C7B5" />
+              <circle cx="18" cy="18" r="1" fill="#A9C7B5" />
+            </svg>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">MCP</h3>
+            <p class="course-description">Understand how AI applications connect with external tools, resources and data.</p>
+            <span class="course-level coming-soon">Coming Soon</span>
+            <a href="#" class="course-link disabled" aria-disabled="true">Explore Lessons <span class="arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+        <!-- Course 4: AI Automation (Coming Soon - no link) -->
+        <article class="course-card accent-automation">
+          <div class="course-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6 L18 6 L18 18 L6 18 Z" fill="#F8F4E8" stroke="#173D35" stroke-width="1" />
+              <path d="M10 10 L10 14 L14 14 L14 10 Z" fill="none" stroke="#173D35" stroke-width="1" />
+              <path d="M9 12 L11 12 L10 14 Z" fill="#E9B44C" />
+              <circle cx="8" cy="8" r="1" fill="#A9C7B5" />
+              <circle cx="16" cy="8" r="1" fill="#A9C7B5" />
+              <circle cx="8" cy="16" r="1" fill="#A9C7B5" />
+              <circle cx="16" cy="16" r="1" fill="#A9C7B5" />
+            </svg>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">AI Automation</h3>
+            <p class="course-description">Build workflows that reduce repetitive tasks using AI and automation tools.</p>
+            <span class="course-level coming-soon">Coming Soon</span>
+            <a href="#" class="course-link disabled" aria-disabled="true">Explore Lessons <span class="arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+        <!-- Course 5: Agentic Engineering (Coming Soon - no link) -->
+        <article class="course-card accent-coming">
+          <div class="course-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 L2 12 L12 22 L22 12 Z" fill="none" stroke="#A9C7B5" stroke-width="1.5" stroke-dasharray="6" />
+              <path d="M12 8 L12 16 M8 12 L16 12" stroke="#A9C7B5" stroke-width="1.5" stroke-dasharray="3" />
+              <circle cx="12" cy="12" r="2" fill="none" stroke="#A9C7B5" stroke-width="1.5" stroke-dasharray="6" />
+            </svg>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Agentic Engineering</h3>
+            <p class="course-description">Explore AI agents that plan, use tools and verify their work.</p>
+            <span class="course-level coming-soon">Coming Soon</span>
+            <a href="#" class="course-link disabled" aria-disabled="true">Explore Lessons <span class="arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+        <!-- Course 6: AI Workflow Design (Coming Soon - no link) -->
+        <article class="course-card accent-workflow">
+          <div class="course-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 L2 12 L12 22 L22 12 Z" fill="none" stroke="#A9C7B5" stroke-width="1.5" stroke-dasharray="6" />
+              <path d="M12 6 L12 18 M6 12 L18 12" stroke="#A9C7B5" stroke-width="1.5" stroke-dasharray="3" />
+              <path d="M12 9 L16 9 L16 12 L12 12 Z" fill="none" stroke="#A9C7B5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">AI Workflow Design</h3>
+            <p class="course-description">Design repeatable, auditable AI workflows that combine prompts, tools, and human review.</p>
+            <span class="course-level coming-soon">Coming Soon</span>
+            <a href="#" class="course-link disabled" aria-disabled="true">Explore Lessons <span class="arrow">&#8594;</span></a>
+          </div>
+        </article>
+      </div>
+
+      <p class="course-note">Context Engineering, MCP, AI Automation, Agentic Engineering, and AI Workflow Design dashboards are coming soon. Prompt Engineering is available now.</p>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 4: WHY LUMORA ======================== -->
+  <section class="why-lumora" id="why-lumora" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">The Lumora Difference</span>
+        <h2 id="why-heading" class="section-title">Everyone can ask AI a question.<br>But can you guide its answer?</h2>
+      </div>
+
+      <p class="section-description">Many people use AI without providing enough context, direction or structure. The result is often a generic answer that doesn&rsquo;t match their needs. Lumora teaches you how to structure your prompts so the AI gives you exactly what you need.</p>
+
+      <div class="comparison-wrap">
+        <!-- Left card: Basic Prompt -->
+        <div class="prompt-card-wrap basic">
+          <div class="card-header">
+            <span class="badge badge-basic">Basic Prompt</span>
+          </div>
+          <div class="card-body">
+            <p class="prompt-example">"Teach me neural networks."</p>
+            <p class="prompt-result-label">Likely result:</p>
+            <p class="prompt-result">A general explanation that may not match the student&rsquo;s knowledge, available time or exam requirements.</p>
+          </div>
+        </div>
+
+        <div class="comparison-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 12 L16 12 M12 8 L16 12 L12 16" stroke="#173D35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+        </div>
+
+        <!-- Right card: Structured Prompt -->
+        <div class="prompt-card-wrap structured">
+          <div class="card-header">
+            <span class="badge badge-structured">Structured Prompt</span>
+          </div>
+          <div class="card-body">
+            <p class="prompt-example"><span class="hl-role">Role:</span> Act as a patient engineering tutor. <span class="hl-background">Background:</span> I&rsquo;m a second-year AI and Data Science student preparing for an exam in two hours. I understand basic Python but have never studied neural networks. <span class="hl-time">Time constraint:</span> Exam in two hours. <span class="hl-knowledge">Existing knowledge:</span> Basic Python. <span class="hl-output">Output requirements:</span> Explain using simple analogies, focus on important exam concepts, and finish with five practice questions.</p>
+            <p class="prompt-result-label">Likely result:</p>
+            <p class="prompt-result">A beginner-friendly, exam-focused explanation tailored to the student&rsquo;s knowledge and available time.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="comparison-note">These are illustrative examples, not actual generated AI responses.</p>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 5: HOW LUMORA WORKS ======================== -->
+  <section class="how-works" id="how-works" aria-labelledby="works-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Our Approach</span>
+        <h2 id="works-heading" class="section-title">Learn. Experiment. Build.</h2>
+      </div>
+
+      <div class="steps-wrap">
+        <!-- Step 1 -->
+        <div class="step step-1">
+          <div class="step-connector step-connector-top" aria-hidden="true"></div>
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 L2 12 L12 22 L22 12 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <circle cx="12" cy="12" r="2" fill="#E9B44C" />
+            </svg>
+          </div>
+          <h3 class="step-title">Learn</h3>
+          <p class="step-description">Understand concepts through structured, beginner-friendly lessons.</p>
+          <div class="step-connector step-connector-bottom" aria-hidden="true"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step step-2">
+          <div class="step-connector step-connector-top" aria-hidden="true"></div>
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3 L21 3 L21 21 L3 21 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M12 8 L12 16 M8 12 L16 12" stroke="#E9B44C" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="step-title">Experiment</h3>
+          <p class="step-description">Explore practical examples and improve your instructions.</p>
+          <div class="step-connector step-connector-bottom" aria-hidden="true"></div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step step-3">
+          <div class="step-connector step-connector-top" aria-hidden="true"></div>
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12 L22 12" stroke="#173D35" stroke-width="1" stroke-dasharray="4" />
+              <path d="M12 2 L12 22" stroke="#173D35" stroke-width="1" stroke-dasharray="4" />
+              <circle cx="12" cy="12" r="3" fill="#173D35" />
+            </svg>
+          </div>
+          <h3 class="step-title">Build</h3>
+          <p class="step-description">Apply your knowledge to real-world projects and workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 6: LEARNING ROADMAP ======================== -->
+  <section class="roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Your Path Forward</span>
+        <h2 id="roadmap-heading" class="section-title">Your Learning Journey</h2>
+      </div>
+
+      <div class="roadmap-line" aria-hidden="true"></div>
+
+      <div class="roadmap-items">
+        <div class="roadmap-item">
+          <div class="roadmap-marker completed"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">AI Fundamentals</h3>
+            <p class="roadmap-desc">Start with the basics of how AI works.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-marker current"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">Prompt Engineering</h3>
+            <p class="roadmap-desc">Write clear, structured instructions.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item coming-soon">
+          <div class="roadmap-marker upcoming"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">Context Engineering</h3>
+            <p class="roadmap-desc coming-soon-label">Coming Soon</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item coming-soon">
+          <div class="roadmap-marker upcoming"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">MCP</h3>
+            <p class="roadmap-desc coming-soon-label">Coming Soon</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item coming-soon">
+          <div class="roadmap-marker upcoming"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">AI Automation</h3>
+            <p class="roadmap-desc coming-soon-label">Coming Soon</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item coming-soon">
+          <div class="roadmap-marker upcoming"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">Agentic Engineering</h3>
+            <p class="roadmap-desc coming-soon-label">Coming Soon</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item coming-soon">
+          <div class="roadmap-marker upcoming"></div>
+          <div class="roadmap-content">
+            <h3 class="roadmap-title">AI Workflow Design</h3>
+            <p class="roadmap-desc coming-soon-label">Coming Soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 7: WHO IS LUMORA FOR ======================== -->
+  <section class="audience" id="audience" aria-labelledby="audience-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">For Everyone</span>
+        <h2 id="audience-heading" class="section-title">Who Is Lumora For?</h2>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4 L4 16 L12 20 L20 16 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M12 4 L12 20 M4 16 L20 16" stroke="#A9C7B5" stroke-width="1" stroke-dasharray="4" />
+            </svg>
+          </div>
+          <h3 class="audience-title">Students</h3>
+          <p class="audience-desc">Learn practical AI skills for coursework and exams.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 2 L8 2 L6 8 L4 8 L2 14 L2 22 L22 22 L22 14 L20 8 L18 8 L16 2 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M10 14 L10 22 M14 14 L14 22" stroke="#E9B44C" stroke-width="1" stroke-dasharray="3" />
+            </svg>
+          </div>
+          <h3 class="audience-title">Developers</h3>
+          <p class="audience-desc">Build AI-powered tools and automation workflows.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="10" r="4" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M12 14 L12 20 M9 17 L12 14 L15 17" stroke="#173D35" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8 6 L8 14 M16 6 L16 14" stroke="#A9C7B5" stroke-width="1" stroke-dasharray="4" />
+            </svg>
+          </div>
+          <h3 class="audience-title">Content Creators</h3>
+          <p class="audience-desc">Create better content with structured prompting.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3 L21 3 L21 21 L3 21 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <path d="M7 7 L7 17 M17 7 L17 17" stroke="#E9B44C" stroke-width="1" stroke-dasharray="4" />
+              <circle cx="12" cy="12" r="1.5" fill="#173D35" />
+            </svg>
+          </div>
+          <h3 class="audience-title">Professionals</h3>
+          <p class="audience-desc">Apply AI to real-world projects and decisions.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 L2 12 L12 22 L22 12 Z" fill="none" stroke="#173D35" stroke-width="1.5" />
+              <circle cx="12" cy="12" r="6" fill="none" stroke="#A9C7B5" stroke-width="1" stroke-dasharray="6" />
+              <circle cx="12" cy="12" r="2" fill="#E9B44C" />
+            </svg>
+          </div>
+          <h3 class="audience-title">Curious Beginners</h3>
+          <p class="audience-desc">Start from scratch with no prior experience needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 8: ABOUT LUMORA ======================== -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="container about-inner">
+      <div class="about-content">
+        <span class="section-kicker">Our Story</span>
+        <h2 id="about-heading" class="section-title">Built by learners, for learners.</h2>
+        <p class="about-description">Lumora is a student-built learning platform created to make practical AI engineering accessible. We believe that understanding how to communicate with AI, provide context and build workflows is becoming an important skill for everyone.</p>
+        <p class="about-description">Created by Raj G, Pooja T and Maheswaran.</p>
+      </div>
+      <div class="about-visual" aria-hidden="true">
+        <div class="about-sunburst"></div>
+        <div class="about-sunburst about-sunburst-2"></div>
+        <div class="about-sunburst about-sunburst-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 9: FINAL CTA ======================== -->
+  <section class="final-cta" id="cta" aria-labelledby="cta-heading">
+    <div class="container cta-inner">
+      <div class="cta-content">
+        <h2 id="cta-heading" class="cta-title">Ready to work smarter with AI?</h2>
+        <p class="cta-description">Start your learning journey with Lumora.</p>
+        <a href="#courses" class="btn btn-primary btn-large">Start Learning</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECTION 10: FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-footer">
+          <svg class="logo-symbol" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 19 L12 4 L21 19 L12 15 Z" fill="none" stroke="#F8F4E8" stroke-width="2" />
+            <path d="M12 4 L12 19" stroke="#F8F4E8" stroke-width="2" stroke-linecap="round" />
+            <path d="M7 12 L17 12" stroke="#E9B44C" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="logo-text">Lumora</span>
+        </div>
+        <p class="footer-tagline">Practical AI engineering for everyone.</p>
+      </div>
+
+      <div class="footer-nav">
+        <div class="footer-nav-group">
+          <h4 class="footer-nav-title">Courses</h4>
+          <ul>
+            <li><a href="#courses">All Courses</a></li>
+            <li><a href="#courses">Prompt Engineering</a></li>
+            <li><a href="#courses">Context Engineering</a></li>
+            <li><a href="#courses">MCP</a></li>
+            <li><a href="#courses">AI Automation</a></li>
+            <li><a href="#courses" class="coming-soon">Agentic Engineering</a></li>
+            <li><a href="#courses" class="coming-soon">AI Workflow Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-group">
+          <h4 class="footer-nav-title">Quick Links</h4>
+          <ul>
+            <li><a href="#why-lumora">Why Lumora</a></li>
+            <li><a href="#how-works">How It Works</a></li>
+            <li><a href="#roadmap">Learning Roadmap</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-credits">
+        <p class="footer-copyright">Made with dedication by Raj G, Pooja T &amp; Maheswaran.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
