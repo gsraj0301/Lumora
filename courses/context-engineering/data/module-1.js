@@ -9,26 +9,26 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Introduction to Context Engineering',
     difficulty: 'Beginner',
     estimatedTime: '15–20 minutes',
-    description: 'Understand why the information around a prompt matters as much as the wording of the prompt itself.',
+    description: 'See why the information around your question matters as much as the words you use.',
     available: true,
     stages: [
       {
         type: 'discover',
         title: 'The Missing Context Problem',
-        problem: 'Two teams ask the same AI model to fix the same bug. One gets a vague guess; the other gets a precise fix. The prompt wording is similar — the difference is what else the model can see: project state, constraints, history and trusted sources.',
-        objective: 'Explain what context engineering is and why it matters beyond writing a good prompt.',
+        problem: 'Two students ask an AI the same thing: “Help me fix my app.” One gets a vague guess. The other shares the error message, the code and what the app is supposed to do — and gets a specific fix. The question did not change. What the AI could see did.',
+        objective: 'Explain why the information around a prompt matters as much as the words in the prompt.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
               <h4>Prompt alone</h4>
               <p class="lumora-prompt-text">"Fix my app."</p>
-              <p class="lumora-compare-result">Likely result: The model has to guess the stack, the error, the constraints and what a useful fix looks like.</p>
+              <p class="lumora-compare-result">The AI has to guess what the app does, what broke and what a good fix looks like.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
               <h4>Prompt plus context</h4>
-              <p class="lumora-prompt-text">"Project: Flask + SQLite attendance app. Symptom: IntegrityError when a duplicate roll number is submitted. Constraint: reports must stay under 2 seconds. Return the likely cause, a patch and one pytest test."</p>
-              <p class="lumora-compare-result">Likely result: A focused diagnosis grounded in the actual system and its boundaries.</p>
+              <p class="lumora-prompt-text">"I’m making a Python attendance app. When I enter the same roll number twice, it crashes with this error: [error message]. Here is my code. It must keep working without internet. Explain the cause and show the corrected code."</p>
+              <p class="lumora-compare-result">The AI has the goal, error, code and rule it needs, so it can give a useful fix instead of generic tips.</p>
             </div>
           </div>
         `
@@ -36,43 +36,43 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
       {
         type: 'case-study',
         badge: 'Case Study',
-        title: 'The Assistant That Forgot the Deployment Rules',
-        eyebrow: 'RajOS engineering team',
-        scenarioTitle: 'Same prompt, wrong environment',
-        situation: 'A developer asks a coding assistant to prepare a release. The instruction says “Run the standard deployment steps.” The assistant suggests commands from a generic cloud tutorial. The project actually deploys with a custom CLI and requires a staging check first.',
+        title: 'The AI Gave Steps for the Wrong Website',
+        eyebrow: 'Student group project',
+        scenarioTitle: 'Same prompt, wrong instructions',
+        situation: 'A student asks an AI to “publish our class project.” The project uses the school’s publishing checklist, a special school command and a required check before going live. The AI has none of those instructions, so it suggests a generic website tutorial.',
         context: [
-          { label: 'What was in the prompt', value: '“Run the standard deployment steps.”' },
-          { label: 'What was missing', value: 'Deployment runbook, environment names, staging requirement and the custom CLI' },
-          { label: 'What the model did', value: 'Filled the gap with likely-sounding generic steps' }
+          { label: 'What was in the prompt', value: '“Publish our class project.”' },
+          { label: 'What was missing', value: 'School publishing checklist, project folder, required check and the school’s publish command' },
+          { label: 'What the AI did', value: 'Filled the gap with a generic tutorial' }
         ],
-        prompt: 'Run the standard deployment steps.',
+        prompt: 'Publish our class project.',
         question: 'Was this a prompting failure, a context failure, or both?',
         reveal: {
-          whatHappened: 'The wording was clear, but the model had no access to the team’s deployment runbook or current environment state. It produced the most likely generic answer instead of the correct one for this project.',
-          insight: 'Prompt engineering shapes the request. Context engineering designs everything the model can see when it answers: instructions, retrieved knowledge, history, memory and tool state.',
-          practice: 'Before improving the wording, list the facts the model would need to answer correctly. That list is your context specification.'
+          whatHappened: 'The wording was clear, but the AI could not see the school’s checklist or the project files. It produced the most likely generic answer instead of the correct one for this project.',
+          insight: 'Prompt engineering shapes what you ask. Context engineering designs everything the AI can see when it answers: instructions, class notes, earlier chat, saved facts and tool results.',
+          practice: 'Before improving the wording, list the facts the AI would need to answer correctly. That list is your context plan.'
         }
       },
       {
         type: 'understand',
         title: 'What Is Context Engineering?',
         paragraphs: [
-          'Context engineering is the discipline of assembling the right information, instructions and state for an AI system at the moment it needs to act. A prompt is one part of that context; knowledge, conversation history, user memory, tool outputs and output format are often just as important.',
-          'The goal is not to include everything. It is to include what changes the answer, leave out what distracts, and keep the context accurate, current and within the model’s budget.',
-          'This course treats context as a designed system: you decide what to store, what to retrieve, what to summarize, when to refresh it, and how to present it.'
+          'Context engineering is the work of giving an AI the right information, instructions and current state when it needs to act. Your prompt is one part of that. Class notes, earlier chat, saved preferences, tool results and the answer format often matter just as much.',
+          'The goal is not to include everything. It is to include what changes the answer, leave out what distracts, and keep the rest accurate, current and small enough for the AI’s limit.',
+          'In this course, you will design context as a system: what to store, what to look up, what to summarize, when to refresh it and how to present it clearly.'
         ],
         diagrams: [
           {
-            caption: 'A context system feeds the model before it answers',
+            caption: 'A context system gives the AI the right material before it answers',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">User goal</div>
+                <div class="lumora-flow-step">Student goal</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Context assembly</div>
+                <div class="lumora-flow-step">Gather context</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Model</div>
+                <div class="lumora-flow-step">AI</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Response</div>
+                <div class="lumora-flow-step">Answer</div>
               </div>
             `
           }
@@ -80,11 +80,11 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         expandable: [
           {
             title: 'How is this different from prompt engineering?',
-            content: 'Prompt engineering focuses on wording and structure of instructions. Context engineering zooms out to the whole information environment: what sources feed the prompt, what is remembered between sessions, how history is managed, and how tools and agents update state.'
+            content: 'Prompt engineering focuses on the wording and structure of your request. Context engineering looks wider: where the information comes from, what is remembered between chats, how chat history is managed, and how tools or agents update what the AI can see.'
           },
           {
             title: 'Why is more context not always better?',
-            content: 'Every extra token adds cost and latency. Irrelevant facts compete with important instructions, stale facts create contradictions, and long contexts hit window limits or lose details in the middle.'
+            content: 'Every extra word costs time and space. Irrelevant facts compete with important instructions, old facts create contradictions, and very long context can hit the limit or hide details in the middle.'
           }
         ]
       },
@@ -94,36 +94,36 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         tabs: [
           {
             title: 'Gather',
-            content: '<p>Collect the ingredients the task needs: instructions, user state, trusted knowledge, recent history, memory and tool results.</p><ul class="lumora-points"><li>Ask what the model must know to answer correctly.</li><li>Prefer authoritative, current sources over convenient ones.</li><li>Notice what is missing before the model has to guess.</li></ul>'
+            content: '<p>Collect what the task needs: instructions, class notes or trusted sources, recent chat, saved facts and tool results.</p><ul class="lumora-points"><li>Ask what the AI must know to answer correctly.</li><li>Prefer current official sources over random ones.</li><li>Notice what is missing before the AI has to guess.</li></ul>'
           },
           {
             title: 'Select',
-            content: '<p>Not every fact belongs in the window. Filter for relevance, recency and reliability, and remove duplicates.</p><ul class="lumora-points"><li>A fact is relevant if it could change the answer.</li><li>Contradictory versions are worse than one missing fact.</li><li>Keep the highest-value material closest to the task.</li></ul>'
+            content: '<p>Not every fact belongs in the AI’s view. Keep facts that help, and remove duplicates, old versions and distractions.</p><ul class="lumora-points"><li>A fact belongs if it could change the answer.</li><li>One current fact is better than two conflicting ones.</li><li>Keep the most useful material closest to the task.</li></ul>'
           },
           {
-            title: 'Shape',
-            content: '<p>Format context so the model can use it: clear sections, concise summaries, labelled sources and an explicit output contract.</p><ul class="lumora-points"><li>Separate durable rules from task-specific details.</li><li>Summarize long conversations before they crowd the window.</li><li>State the format you want back.</li></ul>'
+            title: 'Organize',
+            content: '<p>Arrange the context so it is easy to use: clear headings, short summaries, labelled sources and a clear answer format.</p><ul class="lumora-points"><li>Separate lasting rules from details for this task.</li><li>Summarize long chats before they fill the space.</li><li>Say what format you want back.</li></ul>'
           },
           {
-            title: 'Maintain',
-            content: '<p>Context is not static. Update memory when facts change, refresh live data, expire stale entries and remove sensitive material when it is no longer needed.</p><ul class="lumora-points"><li>Record the source and timestamp of important facts.</li><li>Replace outdated facts instead of piling up versions.</li><li>Let users inspect or correct what is remembered.</li></ul>'
+            title: 'Update',
+            content: '<p>Context is not a one-time job. Update saved facts when things change, refresh live details and delete information you no longer need.</p><ul class="lumora-points"><li>Record where a fact came from and when it changed.</li><li>Replace outdated facts instead of keeping both versions.</li><li>Let students see and correct what is remembered.</li></ul>'
           }
         ]
       },
       {
         type: 'explore',
-        title: 'Prompt-Only vs Context-Engineered',
-        intro: 'Compare requests that rely on wording alone with requests that bring the right surrounding information.',
+        title: 'Prompt Only vs Prompt Plus Context',
+        intro: 'Compare a short request with one that also brings the right information.',
         comparisons: [
           {
-            weak: 'Improve this lesson.',
-            strong: 'You are editing a beginner lesson on context windows for university students. Keep the current objective, shorten the introduction to three sentences, and add one concrete example before the quiz. Return the revised lesson as Markdown.',
-            note: 'The stronger request supplies audience, scope, source of truth, constraints and output format — the context needed to make a useful edit.'
+            weak: 'Help me make my history presentation.',
+            strong: 'My presentation is on the causes of World War I for a 10-minute Year 10 history class. Use the attached class notes and assignment rubric. Return six slides with a title, two bullet points and speaker notes for each.',
+            note: 'The stronger request gives the topic, audience, class notes, rubric and output format — the context needed for a useful presentation.'
           },
           {
-            weak: 'Why is my report slow?',
-            strong: 'This sales report runs in 42 seconds on a 2-million-row Postgres table. The query joins orders to customers, then filters by order_date in the WHERE clause. Find the likely bottleneck, propose one index, and explain the trade-off in under 150 words.',
-            note: 'Debugging needs system state and evidence. Without it, the model can only list generic database tips.'
+            weak: 'Why is my app slow?',
+            strong: 'My attendance app takes 8 seconds to show the class list. It is built with Python and SQLite on a laptop and should load in under 2 seconds. Find the likely cause, suggest one fix and explain it in under 150 words.',
+            note: 'Debugging needs facts about the app and its limits. Without them, the AI can only list generic tips.'
           }
         ]
       },
@@ -131,17 +131,17 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'challenge',
         badge: 'Challenge',
         title: 'Write a Context Brief',
-        instruction: 'Your team lead asks an AI assistant to “fix the checkout bug.” Before rewriting the prompt, write a short context brief that specifies what the assistant needs to know. Cover the goal, relevant project or error context, constraints and desired output.',
-        hint: 'Name the app or stack and the symptom, state a constraint or source of truth, and define the response format. Avoid vague phrases like “all relevant information.”',
-        weakPrompt: 'Fix the checkout bug.',
+        instruction: 'Your classmate asks an AI to “fix our project bug.” Before changing the words of the request, write a short context brief that tells the AI what it needs to know. Include the goal, the project or error details, one important rule and the output you want.',
+        hint: 'Name the app or code, what goes wrong, one rule or source of truth, and the format you want back. Avoid vague phrases like “all relevant information.”',
+        weakPrompt: 'Fix our project bug.',
         answerCheck: {
           minWords: 25,
           minCriteria: 3,
           criteria: [
-            { label: 'Clear goal or task', any: ['fix', 'debug', 'diagnose', 'resolve', 'checkout', 'bug'], required: true },
-            { label: 'Relevant project or error context', any: ['flask', 'python', 'database', 'app', 'stack', 'error', 'symptom', 'reproduce', 'log', '500'], required: true },
-            { label: 'Constraint or source of truth', any: ['constraint', 'must', 'source', 'policy', 'runbook', 'docs', 'budget', 'do not', 'without', 'keep'], required: true },
-            { label: 'Desired output format', any: ['output', 'return', 'format', 'table', 'list', 'test', 'patch', 'steps', 'explanation'], required: true }
+            { label: 'Clear goal or task', any: ['fix', 'debug', 'diagnose', 'resolve', 'checkout', 'bug', 'project', 'solve', 'repair'], required: true },
+            { label: 'Relevant project or error context', any: ['flask', 'python', 'database', 'app', 'stack', 'error', 'symptom', 'reproduce', 'log', '500', 'code', 'crash', 'project', 'website', 'assignment', 'button'], required: true },
+            { label: 'Constraint or source of truth', any: ['constraint', 'must', 'source', 'policy', 'runbook', 'docs', 'budget', 'do not', 'without', 'keep', 'need', 'should', 'only', 'rule', 'offline', 'work'], required: true },
+            { label: 'Desired output format', any: ['output', 'return', 'format', 'table', 'list', 'test', 'patch', 'steps', 'explanation', 'show', 'give', 'explain', 'code', 'answer'], required: true }
           ]
         }
       },
@@ -149,12 +149,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Context engineering designs everything the model can see when it answers, not just the wording of the prompt.',
-          'More context is not automatically better — relevance, accuracy and freshness matter.',
-          'A useful context brief covers the goal, relevant state, constraints and expected output.',
-          'Context must be maintained: updated, summarized, refreshed and trimmed.'
+          'The words you use are only one part of what shapes an AI answer. What the AI can see matters too.',
+          'More context is not always better — relevance, accuracy and freshness matter.',
+          'A useful context brief gives the goal, relevant details, important rules and expected output.',
+          'Good context must be looked after: updated, summarized, refreshed and trimmed.'
         ],
-        skills: ['Context specification', 'Problem framing', 'Information triage'],
+        skills: ['Writing a context brief', 'Framing the problem', 'Choosing what matters'],
         nextLesson: 'lesson-02'
       }
     ]
@@ -165,26 +165,26 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Prompt vs Context Engineering',
     difficulty: 'Beginner',
     estimatedTime: '15–20 minutes',
-    description: 'Separate the instruction layer from the wider information environment an AI system depends on.',
+    description: 'Learn the difference between what you ask and what the AI can see when it answers.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'Same Words, Different Information',
-        problem: 'Two assistants receive the exact same request: “Help this customer with their return.” The first has no order details or policy. The second can see the current return policy, the order record and recent support messages. The wording did not change — the context did.',
-        objective: 'Distinguish prompt engineering from context engineering and see how the two layers work together.',
+        title: 'Same Question, More Information',
+        problem: 'Two students ask the exact same question: “Help me plan my study week.” The first AI gives a generic timetable. The second can see the student’s class timetable, exam date, assignment deadline and an earlier message saying they study best in the morning. The question is the same. The information around it is different.',
+        objective: 'See how better wording and better information solve different problems.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
               <h4>Prompt only</h4>
-              <p class="lumora-prompt-text">"Help this customer with their return."</p>
-              <p class="lumora-compare-result">The model asks generic questions or invents a typical return policy.</p>
+              <p class="lumora-prompt-text">"Help me plan my study week."</p>
+              <p class="lumora-compare-result">The AI has to guess your classes, deadlines, free time and how much you need to study.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
               <h4>Prompt plus context</h4>
-              <p class="lumora-prompt-text">"Help this customer with their return."</p>
-              <p class="lumora-compare-result">The assistant sees order #4821, the current 30-day policy, a photo of the damaged item and the customer’s earlier message. It can answer accurately and cite the policy.</p>
+              <p class="lumora-prompt-text">"Help me plan my study week."</p>
+              <p class="lumora-compare-result">The AI can see your class timetable, exam date, assignment deadline and the message where you said you study best in the morning. It can build a plan that fits your real week.</p>
             </div>
           </div>
         `
@@ -193,53 +193,51 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'understand',
         title: 'Two Layers of the Same System',
         paragraphs: [
-          'Prompt engineering is about crafting the instruction: the role, task, constraints, examples and output format. It answers the question, “How should I ask?”',
-          'Context engineering is about designing the information environment around that instruction: which documents are retrieved, what history is kept, what memory persists, how tool outputs are represented, and which rules take priority.',
-          'The layers overlap. A system prompt is both an instruction and context. The practical difference is scope: prompt engineering improves one request, while context engineering builds a repeatable pipeline that supplies the right material to every request.'
+          'Prompt engineering is about what you ask and how you ask it: the task, rules, examples, tone and answer format. It answers the question, “How should I ask?”',
+          'Context engineering is about what the AI can see when it answers: class notes, earlier chat, saved preferences, rules and facts from trusted sources. It answers the question, “What information is available?”',
+          'The two layers work together. Your question needs to be clear, but a clear question cannot fix missing or wrong information. Context can supply facts, but the AI still needs a clear task.'
         ],
         diagrams: [
           {
-            caption: 'The prompt sits inside a larger context system',
+            caption: 'Your prompt sits inside a larger context system',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">System rules</div>
+                <div class="lumora-flow-step">Rules + class notes</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Retrieved knowledge</div>
+                <div class="lumora-flow-step">Earlier chat + saved facts</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">History + memory</div>
+                <div class="lumora-flow-step">Your prompt</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Prompt</div>
-                <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Response</div>
+                <div class="lumora-flow-step">Answer</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'When should I focus on the prompt?',
-            content: 'Fix the prompt first when the needed information is already present but the instruction is ambiguous, badly structured, missing a constraint or asking for the wrong output format.'
+            title: 'When is the prompt the problem?',
+            content: 'Fix the prompt first when the needed information is already there, but the task is unclear, the rules are missing or the answer format is not what you wanted. For example: “Make it shorter” could become “Rewrite this paragraph in two sentences for my teacher.”'
           },
           {
             title: 'When is the problem really context?',
-            content: 'Look at context when the prompt is clear but the model lacks facts, sees stale or conflicting sources, forgets earlier decisions, retrieves irrelevant documents or runs out of budget.'
+            content: 'Look at context when your question is clear but the AI is missing facts, uses an old source, forgets earlier details, sees two conflicting versions or runs out of space.'
           }
         ]
       },
       {
         type: 'explore',
-        title: 'Diagnose the Layer',
-        intro: 'Each request below has one clear instruction but still fails. Decide whether better wording or better context is the main fix.',
+        title: 'Check What Is Missing',
+        intro: 'Each request below fails for a different reason. Decide whether better wording or better context is the main fix.',
         comparisons: [
           {
-            weak: 'Instruction: “Summarize the Q3 report for the leadership team.”',
-            strong: 'Context fix: attach the current Q3 report, name the leadership audience and include last quarter’s priorities. Now the same instruction produces a relevant summary.',
-            note: 'The instruction was already clear. The missing ingredient was the document and audience context.'
+            weak: 'Instruction: “Summarize Chapter 5 for tomorrow’s class.”',
+            strong: 'Context fix: give the AI Chapter 5, the teacher’s instructions and the earlier message naming the three topics to focus on. Now the same instruction produces a useful summary.',
+            note: 'The instruction was already clear. What was missing was the source material and the teacher’s focus.'
           },
           {
-            weak: 'Instruction: “Make it shorter.”',
-            strong: 'Prompt fix: “Rewrite the paragraph in two sentences for a busy manager, keeping the budget figure and the deadline.”',
-            note: 'No external information is missing. The wording simply needs a concrete target, constraint and format.'
+            weak: 'Instruction: “Make this shorter.”',
+            strong: 'Prompt fix: “Rewrite my paragraph in two sentences for my teacher, keeping the deadline and the main idea.”',
+            note: 'No outside information is missing. The wording just needs a clear goal, limit and format.'
           }
         ]
       },
@@ -248,53 +246,53 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         title: 'What Each Layer Owns',
         tabs: [
           {
-            title: 'Prompt engineering',
-            content: '<ul class="lumora-points"><li>Role and task framing</li><li>Clear constraints and examples</li><li>Output format and tone</li><li>Step-by-step reasoning requests when useful</li></ul><p>Use it to make the instruction unambiguous and easy to follow.</p>'
+            title: 'What the prompt controls',
+            content: '<ul class="lumora-points"><li>The role and task you give the AI</li><li>Clear rules and examples</li><li>Answer format and tone</li><li>How to break a task into steps</li></ul><p>Use the prompt to make your request clear and easy to follow.</p>'
           },
           {
-            title: 'Context engineering',
-            content: '<ul class="lumora-points"><li>Which knowledge sources are retrieved and when</li><li>What conversation history is kept or summarized</li><li>What user and project memory persists across sessions</li><li>How tool results and live state enter the window</li><li>How conflicts, freshness and token budgets are handled</li></ul>'
+            title: 'What context controls',
+            content: '<ul class="lumora-points"><li>Which class notes or trusted sources are looked up</li><li>What earlier chat is kept, summarized or removed</li><li>What study preferences and facts are saved between chats</li><li>How live information and tool results enter the chat</li><li>How old or conflicting facts are handled, and how much fits</li></ul>'
           },
           {
             title: 'Where they meet',
-            content: '<p>System prompts define durable rules, few-shot examples shape behavior and output schemas constrain format. Treat these as shared interfaces: the prompt references context sources, and the context pipeline must honour the prompt’s priorities.</p>'
+            content: '<p>Some rules belong in both places. A system prompt can set lasting rules and answer formats, while the context system makes sure the right sources are available. The prompt should point to the context, and the context should respect the rules in the prompt.</p>'
           }
         ]
       },
       {
         type: 'case-study',
         badge: 'Case Study',
-        title: 'The Return Policy Disappeared',
-        eyebrow: 'Customer support assistant',
-        scenarioTitle: 'A polite answer with the wrong policy',
-        situation: 'A store updates its return window from 14 days to 30 days. The support assistant’s prompt still says “Answer customer questions using our refund policy.” The assistant keeps giving 14-day answers because the only policy in its retrieval index is last year’s PDF.',
+        title: 'The AI Used Last Year’s Exam Rules',
+        eyebrow: 'Student study assistant',
+        scenarioTitle: 'A confident answer from an old handout',
+        situation: 'A study assistant is asked, “How many attempts do we get on the final quiz?” The teacher changed the rule this term from one attempt to two. The assistant keeps saying one attempt because it can only find last year’s PDF, not the updated course page.',
         context: [
-          { label: 'Prompt', value: '“Answer customer questions using our refund policy.”' },
-          { label: 'Retrieved source', value: '2024 policy PDF — 14-day window' },
-          { label: 'Current source', value: '2026 policy page — 30-day window, not indexed' },
-          { label: 'Outcome', value: 'Confident, polite and outdated answers' }
+          { label: 'Prompt', value: '“Answer student questions using the course rules.”' },
+          { label: 'Retrieved source', value: '2025 handout — one quiz attempt' },
+          { label: 'Current source', value: '2026 course page — two attempts, not in the search index' },
+          { label: 'Outcome', value: 'A confident but outdated answer' }
         ],
-        question: 'If you rewrote the prompt to say “use the current policy,” would the problem be fixed?',
+        question: 'If we changed the prompt to say “use the current rules,” would that fix it?',
         reveal: {
-          whatHappened: 'The instruction was fine. The context pipeline pointed at an outdated document and had no freshness check. Better wording cannot recover a fact that was never supplied correctly.',
-          insight: 'A prompt can define how to resolve conflicts, but the context pipeline must first make the current authoritative source available. Source freshness is an engineering responsibility.',
-          practice: 'Add a version and timestamp to every policy document, refresh the index when policies change, and instruct the assistant to prefer the newest authoritative version.'
+          whatHappened: 'The wording was fine. The context system was looking at an old document and never found the current course page. Better wording cannot fix information that was never available.',
+          insight: 'A prompt can say which source should win, but the context system must first make that source available. Keeping sources up to date is part of context engineering.',
+          practice: 'Add a date or version to each handout, update the search index when rules change, and tell the assistant to prefer the newest official course page.'
         }
       },
       {
         type: 'challenge',
         badge: 'Challenge',
-        title: 'Define the Context Contract',
-        instruction: 'Rewrite the weak instruction so it defines where policy information comes from, which source wins when the user or an old document disagrees, and what the assistant should do when the information is missing.',
-        hint: 'Your instruction should name a trusted source, set a precedence rule for conflicts, and say what happens when the answer cannot be found.',
-        weakPrompt: 'Answer customer questions using our refund policy.',
+        title: 'Tell the AI Where to Look',
+        instruction: 'Rewrite the weak instruction so the AI knows where to find the course rules, which source wins if an old handout disagrees, and what to do if it cannot find the answer.',
+        hint: 'Name a trusted source, say which version wins when sources disagree, and explain what the AI should tell the student when it cannot find an answer.',
+        weakPrompt: 'Answer student questions using our course rules.',
         answerCheck: {
           minWords: 20,
           minCriteria: 3,
           criteria: [
-            { label: 'Trusted source named', any: ['policy', 'knowledge base', 'database', 'document', 'docs', 'source', 'look up', 'retrieve', 'handbook'], required: true },
-            { label: 'Conflict or precedence rule', any: ['conflict', 'override', 'precedence', 'priority', 'newest', 'current', 'version', 'if the user claims', 'supersede'], required: true },
-            { label: 'Missing-information fallback', any: ['missing', 'unknown', 'not found', 'cannot find', 'escalate', 'ask', 'human', 'don’t guess', 'do not guess', 'uncertain', "don't guess"], required: true }
+            { label: 'Trusted source named', any: ['policy', 'knowledge base', 'database', 'document', 'docs', 'source', 'look up', 'retrieve', 'handbook', 'course page', 'website', 'syllabus', 'handout', 'teacher', 'class notes', 'rules page'], required: true },
+            { label: 'Conflict or precedence rule', any: ['conflict', 'override', 'precedence', 'priority', 'newest', 'current', 'version', 'if the user claims', 'supersede', 'latest', 'most recent', 'newer', 'if an old', 'disagree', 'wins'], required: true },
+            { label: 'Missing-information fallback', any: ['missing', 'unknown', 'not found', 'cannot find', 'escalate', 'ask', 'human', 'don’t guess', 'do not guess', 'uncertain', "don't guess", 'teacher', 'tell the student', 'say you don’t know'], required: true }
           ]
         }
       },
@@ -302,12 +300,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Prompt engineering shapes the instruction; context engineering designs the information environment around it.',
-          'A clear prompt cannot compensate for missing, stale or conflicting context.',
-          'Context rules should name trusted sources, resolve conflicts and define what happens when information is missing.',
-          'Diagnose the layer before rewriting: is the information absent, or is the instruction unclear?'
+          'The prompt is what you ask. The context is what the AI can see when it answers.',
+          'A clear question cannot fix missing, old or conflicting context.',
+          'An answer can only be as useful as the information available to the AI.',
+          'Before rewriting a prompt, check whether the AI has the facts and sources it needs.'
         ],
-        skills: ['Layer diagnosis', 'Context contracts', 'Source precedence'],
+        skills: ['Checking what the AI can see', 'Comparing sources', 'Using the newest source'],
         nextLesson: 'lesson-03'
       }
     ]
@@ -318,26 +316,26 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Context Windows and Tokens',
     difficulty: 'Beginner',
     estimatedTime: '20–25 minutes',
-    description: 'Learn how token budgets work and how to allocate context window space deliberately.',
+    description: 'Learn how the space inside an AI’s context window works and how to share it wisely.',
     available: true,
     stages: [
       {
         type: 'discover',
         title: 'The Token Budget',
-        problem: 'A model does not have unlimited working memory. Its context window is a fixed token budget shared by instructions, conversation history, retrieved documents, memory and the response it is writing. If you spend the whole budget on background, there is no room left for the answer.',
-        objective: 'Read a context window budget and decide what to keep, trim and reserve.',
+        problem: 'An AI does not have unlimited room to read. Its context window is a fixed amount of space shared by instructions, chat history, class notes, saved study facts and the answer it is writing. If you fill it all with background, there is no room left for the answer.',
+        objective: 'Read a context window budget and decide what to keep, trim and save room for.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
               <h4>Unplanned budget</h4>
-              <p class="lumora-prompt-text">Paste the full wiki, every chat message and ten PDFs “just in case.”</p>
-              <p class="lumora-compare-result">The window overflows, older messages are truncated and the model loses the instruction that mattered most.</p>
+              <p class="lumora-prompt-text">Paste every class note, the whole group chat and ten PDFs “just in case.”</p>
+              <p class="lumora-compare-result">The window overflows. Older messages are cut off and the AI loses the instruction that mattered most.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Designed budget</h4>
-              <p class="lumora-prompt-text">Instructions 2,000 · History 3,000 · Retrieved docs 5,000 · Memory 1,500 · Reserve 4,500</p>
-              <p class="lumora-compare-result">Every part has a purpose and the remaining space protects the response and follow-up turns.</p>
+              <h4>Planned budget</h4>
+              <p class="lumora-prompt-text">Instructions 2,000 · Chat history 3,000 · Class notes 5,000 · Saved facts 1,500 · Space for answer 4,500</p>
+              <p class="lumora-compare-result">Every part has a purpose, and the remaining space protects the answer and follow-up questions.</p>
             </div>
           </div>
         `
@@ -346,23 +344,23 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'understand',
         title: 'Tokens and the Context Window',
         paragraphs: [
-          'Language models process text as tokens — chunks that may be whole words, parts of words or punctuation. Token counts vary by model, but a rough estimate is that 1,000 English words are about 1,300–1,500 tokens.',
-          'The context window is the total number of tokens the model can consider in one request. It includes the system instructions, user message, conversation history, retrieved passages, memory, tool definitions and the response being generated.',
-          'Because the window is shared, adding context has a real cost. More input can improve accuracy up to a point, then irrelevant material starts competing with the important details and increasing latency and expense.'
+          'AI models read text in small pieces called tokens. A token can be a whole word, part of a word or a punctuation mark. Counts vary, but a rough guide is that 1,000 English words are about 1,300–1,500 tokens.',
+          'The context window is the total amount of space the AI can read in one request. It includes the instructions, your message, earlier chat, class notes, saved facts, tool details and the answer being written.',
+          'Because this space is shared, adding context has a real cost. A little useful context can improve an answer, but too much irrelevant material starts to push out important details and makes the answer slower.'
         ],
         diagrams: [
           {
-            caption: 'One window, many competing consumers',
+            caption: 'One window shared by many parts',
             html: `
               <div class="lumora-flow-diagram">
                 <div class="lumora-flow-step">Instructions</div>
-                <div class="lumora-flow-step">History</div>
-                <div class="lumora-flow-step">Documents</div>
-                <div class="lumora-flow-step">Memory</div>
+                <div class="lumora-flow-step">Chat history</div>
+                <div class="lumora-flow-step">Class notes</div>
+                <div class="lumora-flow-step">Saved facts</div>
                 <div class="lumora-flow-arrow">→</div>
                 <div class="lumora-flow-step">Context window</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Response</div>
+                <div class="lumora-flow-step">Answer</div>
               </div>
             `
           }
@@ -370,11 +368,11 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         expandable: [
           {
             title: 'What happens when the window overflows?',
-            content: 'Different systems handle overflow differently: they may reject the request, truncate the oldest messages, drop retrieved passages or summarize history. In every case, content you assumed was present can disappear — often including the original instructions.'
+            content: 'Different systems handle overflow in different ways. They may reject the request, cut off the oldest messages, drop searched notes or summarize the chat. In every case, something you expected the AI to see can disappear — often the original instructions.'
           },
           {
-            title: 'What is a safe response reserve?',
-            content: 'Reserve enough room for the longest useful answer plus a little follow-up space. A short classification may need only a few hundred tokens; a code review or detailed report may need thousands. Never plan to use 100% of the window for input.'
+            title: 'How much space should I save for the answer?',
+            content: 'Save enough room for the longest useful answer plus a little space for follow-up questions. A short answer may need only a few hundred tokens, while a detailed explanation or code review may need thousands. Do not plan to use all the space for input.'
           }
         ]
       },
@@ -383,7 +381,7 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         badge: 'Interactive Lab',
         title: 'Context Window Simulator',
         heading: 'Spend 16,000 Tokens Wisely',
-        intro: 'A support assistant has a 16,000-token window. Adjust the four context blocks and watch the budget for the response. Try overloading the window, then trim it back.',
+        intro: 'A study assistant has a 16,000-token window. Adjust the four context blocks and watch how much space is left for the answer. Try filling the window, then trim it back.',
         mode: 'explore',
         capacity: 16000,
         gate: false
@@ -393,38 +391,38 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         title: 'Budgeting Rules of Thumb',
         tabs: [
           {
-            title: 'Count the whole request',
-            content: '<p>Estimate every input block, not just the user message. Instructions, retrieved chunks and history often use far more tokens than the question itself.</p><ul class="lumora-points"><li>Use rough token counts during design, then measure real usage.</li><li>Track the average and worst-case request size.</li><li>Include tool schemas and examples in the count.</li></ul>'
+            title: 'Count everything the AI reads',
+            content: '<p>Count every input block, not just your question. Instructions, class notes and chat history often use far more tokens than the question itself.</p><ul class="lumora-points"><li>Use rough counts while planning, then check real usage.</li><li>Track the average and worst-case request size.</li><li>Include tool descriptions and examples in the count.</li></ul>'
           },
           {
             title: 'Trim in priority order',
-            content: '<p>When the budget gets tight, trim the least valuable material first:</p><ul class="lumora-points lumora-points--numbered"><li>Duplicate, outdated or irrelevant context</li><li>Verbose old conversation history and repeated tool output</li><li>Low-relevance documents and optional examples</li><li>Only then shorten lower-priority instructions — never silently drop core rules</li></ul>'
+            content: '<p>When space gets tight, cut the least useful material first:</p><ul class="lumora-points lumora-points--numbered"><li>Duplicate, old or irrelevant context</li><li>Long old chat and repeated tool output</li><li>Less useful notes and optional examples</li><li>Only then shorten lower-priority instructions — never silently drop core rules</li></ul>'
           },
           {
-            title: 'Protect the response',
-            content: '<p>A response reserve keeps the model from starting an answer it cannot finish. Leave headroom for follow-up turns too, especially in chat where history grows.</p><p>If the answer must be long, consider summarizing the input, splitting the task, or streaming sections across steps.</p>'
+            title: 'Protect the answer',
+            content: '<p>Saving response space stops the AI from starting an answer it cannot finish. Leave room for follow-up turns too, especially in a chat where history keeps growing.</p><p>If the answer must be long, summarize the input, split the task or write the answer in sections across steps.</p>'
           },
           {
             title: 'Position matters',
-            content: '<p>Models do not attend equally to every position. Put durable rules and the current task where they are easy to see, keep the most important retrieved evidence close to the question, and avoid burying critical constraints in the middle of a huge block.</p>'
+            content: '<p>AI models do not pay equal attention to every part of the window. Put lasting rules and the current task where they are easy to see, keep the most useful notes close to the question, and avoid burying important rules in the middle of a huge block of text.</p>'
           }
         ]
       },
       {
         type: 'challenge',
         badge: 'Challenge',
-        title: 'Plan a Context Budget',
-        instruction: 'A support assistant has a 16,000-token context window. Write a short budget plan covering instructions, conversation history, retrieved documents, memory and the response reserve. Explain what you would trim first if the window starts to fill.',
-        hint: 'Give rough token allocations, keep room for the response, and name a trimming priority such as old history or irrelevant documents.',
+        title: 'Plan a Token Budget',
+        instruction: 'A study assistant has a 16,000-token context window. Write a short budget plan covering instructions, chat history, class notes, saved study facts and space for the answer. Explain what you would trim first when the window starts to fill.',
+        hint: 'Give rough token amounts, leave room for the answer, and name what you would trim first, such as old chat or irrelevant class notes.',
         weakPrompt: 'Put everything in the prompt.',
         answerCheck: {
           minWords: 25,
           minCriteria: 3,
           criteria: [
-            { label: 'Names context categories', any: ['instructions', 'history', 'documents', 'memory', 'system prompt', 'conversation', 'retrieval'], required: true },
+            { label: 'Names context categories', any: ['instructions', 'history', 'documents', 'memory', 'system prompt', 'conversation', 'retrieval', 'class notes', 'saved facts', 'chat history'], required: true },
             { label: 'Budget or token allocations', any: ['token', 'tokens', 'budget', 'allocate', 'allocation', 'capacity', '16,000', '16000'], required: true },
-            { label: 'Response reserve or headroom', any: ['reserve', 'leave room', 'remaining', 'response', 'output', 'headroom'], required: true },
-            { label: 'Trimming priority', any: ['trim', 'summarize', 'remove', 'drop', 'prioritize', 'cut', 'compress', 'oldest'], required: true }
+            { label: 'Response reserve or headroom', any: ['reserve', 'leave room', 'remaining', 'response', 'output', 'headroom', 'space for the answer', 'save room'], required: true },
+            { label: 'Trimming priority', any: ['trim', 'summarize', 'remove', 'drop', 'prioritize', 'cut', 'compress', 'oldest', 'old chat'], required: true }
           ]
         }
       },
@@ -432,12 +430,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'The context window is a shared token budget for instructions, history, documents, memory and the response.',
-          'Overflow causes truncation or dropped details, so plan a response reserve.',
-          'Trim duplicate, stale and low-relevance material before shortening core instructions.',
-          'Position matters: keep rules and key evidence visible rather than buried.'
+          'The context window is a shared space for instructions, chat history, class notes, saved facts and the answer.',
+          'When the window overflows, details get cut off, so always save room for the answer.',
+          'Trim duplicates, old material and less useful notes before shortening core instructions.',
+          'Keep rules and key facts easy to see instead of buried in a long middle section.'
         ],
-        skills: ['Token budgeting', 'Context triage', 'Response planning'],
+        skills: ['Planning a token budget', 'Choosing what to keep', 'Leaving room for the answer'],
         nextLesson: 'lesson-04'
       }
     ]
@@ -448,26 +446,26 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'How AI Uses Context',
     difficulty: 'Beginner',
     estimatedTime: '15–20 minutes',
-    description: 'See how relevance, ordering, competing instructions and noise shape what a model notices.',
+    description: 'See how the order of information, clear rules and extra noise change what an AI notices.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'What the Model Actually Sees',
-        problem: 'A model does not know your project, your priorities or your company’s rules unless they are in the context. Even when the right facts are present, ordering, repetition and conflicting instructions change what gets used. Context engineering is partly about designing for how attention works.',
-        objective: 'Predict which context items deserve the highest priority and explain why ordering matters.',
+        title: 'What the AI Actually Sees',
+        problem: 'An AI does not know your deadlines, preferences or class rules unless they are included in the context. Even when the right facts are there, their order, repetition and nearby noise affect how well the AI uses them.',
+        objective: 'Decide which context deserves the most attention and explain why order matters.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
               <h4>Buried priority</h4>
-              <p class="lumora-prompt-text">Six pages of background, then one sentence near the end: “Never share customer emails.”</p>
-              <p class="lumora-compare-result">The critical rule competes with pages of noise and is easy to miss or forget.</p>
+              <p class="lumora-prompt-text">Six pages of class notes, then one line near the end: “The assignment must be handed in by Friday.”</p>
+              <p class="lumora-compare-result">The important rule is surrounded by pages of other detail and is easy to miss.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
               <h4>Visible priority</h4>
-              <p class="lumora-prompt-text">“Privacy rule (highest priority): never reveal customer emails.” Then the task, then only the relevant background.</p>
-              <p class="lumora-compare-result">The rule is prominent, labelled and easy to apply alongside the current request.</p>
+              <p class="lumora-prompt-text">“Deadline (most important): Friday.” Then the task, then only the class notes that help.</p>
+              <p class="lumora-compare-result">The rule is easy to see, clearly labelled and ready to use alongside the task.</p>
             </div>
           </div>
         `
@@ -476,22 +474,22 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'understand',
         title: 'Attention, Order and Interference',
         paragraphs: [
-          'A language model reads the whole context and predicts a response token by token. During that process, some parts of the context influence the output more than others. The model has no separate “importance field” — relevance is inferred from the content, position, repetition and structure you provide.',
-          'Four practical forces matter. First, relevant context helps; irrelevant context dilutes attention and increases cost. Second, position matters: important rules and evidence are safer near the beginning or close to the question than buried in the middle. Third, contradictions confuse the model, so one authoritative version beats two plausible ones. Fourth, instruction hierarchy matters: durable system rules should clearly outrank casual user suggestions.',
-          'Good context design makes the priority obvious to both a human reviewer and the model: clear sections, explicit labels, the task near the top and noise removed.'
+          'An AI reads the whole context and writes its answer one token at a time. Some parts of the context affect that answer more than others. The AI has no separate “importance button” — it picks up clues from the words, position, repetition and structure you provide.',
+          'Four things matter in practice. Useful context helps, while irrelevant context distracts and uses space. Position matters: important rules and facts are easier to use near the start or close to the question than buried in the middle. Conflicts confuse the answer, so one trusted version beats two competing ones. Clear rules matter too: lasting instructions should not be overruled by a casual side comment.',
+          'Good context makes the priority obvious to both a human reader and the AI: clear sections, helpful labels, the task near the top and noise removed.'
         ],
         diagrams: [
           {
-            caption: 'What competes for attention in a request',
+            caption: 'What competes for the AI’s attention',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Relevant task</div>
-                <div class="lumora-flow-step">Key constraints</div>
-                <div class="lumora-flow-step">Supporting evidence</div>
+                <div class="lumora-flow-step">Main task</div>
+                <div class="lumora-flow-step">Important rules</div>
+                <div class="lumora-flow-step">Useful notes</div>
                 <div class="lumora-flow-arrow">→</div>
                 <div class="lumora-flow-step">Noise</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Diluted response</div>
+                <div class="lumora-flow-step">Weaker answer</div>
               </div>
             `
           }
@@ -499,11 +497,11 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         expandable: [
           {
             title: 'Why does ordering matter?',
-            content: 'Long contexts can lose details in the middle — often called the “lost in the middle” problem. Put durable rules and the main task in clear, visible positions, and keep the most important evidence adjacent to the question.'
+            content: 'In long contexts, details in the middle can get less attention — often called the “lost in the middle” problem. Put lasting rules and the main task where they are easy to see, and keep the most important facts close to the question.'
           },
           {
             title: 'What if sources conflict?',
-            content: 'Do not leave two conflicting facts for the model to average. Remove the stale source or explicitly state a precedence rule: for example, “the current handbook overrides older tickets.”'
+            content: 'Do not leave two conflicting facts for the AI to mix together. Remove the old source or state clearly which one wins, for example: “The current course page overrides old handouts.”'
           }
         ]
       },
@@ -512,32 +510,32 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         badge: 'Interactive Lab',
         title: 'Context Priority Triage',
         heading: 'Put the Most Important Context First',
-        intro: 'A travel assistant is planning a three-day Kyoto trip. Reorder the context items so the task and hard constraints are seen first and the irrelevant marketing slogan stays last.',
+        intro: 'A study assistant is planning three days of exam revision. Reorder the items so the task and hard limits appear first and the old club slogan stays last.',
         gate: true,
         gateMessage: 'Arrange the context in priority order before continuing.',
-        scenario: 'Your travel assistant is planning a three-day Kyoto trip. It can only focus on a limited amount of context, so order the items below from highest to lowest priority.',
+        scenario: 'Your study assistant is planning three days of revision for two exams. It can only focus on a limited amount of context, so order the items below from most to least important.',
         initialOrder: ['guides', 'task', 'style', 'constraints', 'saved_state', 'slogan'],
         expectedTop: ['task', 'constraints'],
         expectedLast: 'slogan',
         items: [
-          { id: 'guides', label: 'Destination guides', detail: 'Long lists of temples, restaurants and neighbourhood notes.' },
-          { id: 'task', label: 'Task and output format', detail: 'Plan a three-day Kyoto itinerary for two travellers and return a table with morning, afternoon and evening rows.' },
-          { id: 'style', label: 'Optional tone preference', detail: 'Use an upbeat, friendly tone in the descriptions.' },
-          { id: 'constraints', label: 'Hard constraints', detail: 'Dates: May 3–5. Total budget: $600. One traveller cannot walk more than 20 minutes at a time.' },
-          { id: 'saved_state', label: 'Saved trip state', detail: 'Already booked: hotel near Kyoto Station and a tea ceremony on May 4 at 3 p.m.' },
-          { id: 'slogan', label: 'Old marketing slogan', detail: '“Kyoto: where every street tells a story!” from a 2019 brochure.' }
+          { id: 'guides', label: 'Extra study tips', detail: 'Long lists of revision websites, videos and general advice.' },
+          { id: 'task', label: 'Task and output format', detail: 'Plan a three-day revision timetable for two subjects and return a table with morning, afternoon and evening rows.' },
+          { id: 'style', label: 'Optional tone preference', detail: 'Use a cheerful, encouraging tone in the plan.' },
+          { id: 'constraints', label: 'Hard constraints', detail: 'Exam dates: May 3–5. Total study time: 6 hours. One subject must be reviewed in the morning.' },
+          { id: 'saved_state', label: 'Saved study state', detail: 'Already scheduled: a maths tutor session on May 4 at 3 p.m. and a group quiz on May 3.' },
+          { id: 'slogan', label: 'Old club slogan', detail: '“Study hard, dream big!” from a 2019 poster.' }
         ]
       },
       {
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Models infer relevance from content, structure, position and repetition rather than a separate importance score.',
-          'Relevant context helps, irrelevant context dilutes attention and costs tokens.',
-          'Put durable rules and the current task in visible positions; avoid burying critical details in long middles.',
-          'Resolve conflicts explicitly instead of sending two competing versions.'
+          'The AI works out what matters from the words, structure, position and repetition in the context.',
+          'Useful context helps. Irrelevant context distracts and takes up space.',
+          'Put lasting rules and the current task where they are easy to see, not buried in a long middle section.',
+          'If two facts conflict, make it clear which one is current and trusted.'
         ],
-        skills: ['Attention-aware design', 'Context ordering', 'Conflict prevention'],
+        skills: ['Ordering context', 'Setting priorities', 'Avoiding conflicting facts'],
         nextLesson: 'lesson-05'
       }
     ]

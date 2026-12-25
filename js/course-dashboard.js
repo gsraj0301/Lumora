@@ -42,7 +42,7 @@
     if (courseTime) courseTime.textContent = course.estimatedTime || '';
     if (coursePrereq) {
       if (course.prerequisite) {
-        coursePrereq.textContent = 'Prerequisite: ' + course.prerequisite;
+        coursePrereq.textContent = course.prerequisiteLabel || ('Prerequisite: ' + course.prerequisite);
         coursePrereq.hidden = false;
         if (coursePrereqSep) coursePrereqSep.hidden = false;
       } else {

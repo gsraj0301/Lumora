@@ -9,146 +9,146 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'External Knowledge Sources',
     difficulty: 'Intermediate',
     estimatedTime: '20–25 minutes',
-    description: 'Connect assistants to authoritative, current knowledge and handle what the model cannot know alone.',
+    description: 'Connect an assistant to trusted, current class information and decide what to do when the answer is not there.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'The Model Doesn’t Know Your World',
-        problem: 'A model’s training data does not include your current return policy, today’s inventory, the notes from last week’s meeting or a student’s latest grade. If an assistant must answer questions about your organization, it needs external sources of truth.',
-        objective: 'Choose authoritative knowledge sources and define how they are kept current and cited.',
+        title: 'The AI Does Not Know Your Class',
+        problem: 'An AI’s training does not include your teacher’s updated assignment sheet, this term’s quiz rules, the library’s opening hours today or your class notes from yesterday. If an assistant must answer questions about your class, it needs sources it can check.',
+        objective: 'Choose trusted class sources and decide how they stay current, private and clearly cited.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
               <h4>Answering from memory</h4>
-              <p class="lumora-prompt-text">“Our return window is probably 30 days, unless it changed recently. As of my training, shipping takes 3–5 business days.”</p>
-              <p class="lumora-compare-result">Sounds confident, but the policy may have changed and the answer has no source.</p>
+              <p class="lumora-prompt-text">“Our quiz allows one attempt, I think. The assignment is probably due Friday.”</p>
+              <p class="lumora-compare-result">Sounds confident, but the rules may have changed and the answer has no source.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
               <h4>Answering from a source</h4>
-              <p class="lumora-prompt-text">“Current policy (updated March 2026): returns within 45 days with receipt. Source: Return Policy v4, section 2.”</p>
-              <p class="lumora-compare-result">The answer reflects the live source, shows its provenance and can be checked.</p>
+              <p class="lumora-prompt-text">“The current course page, updated in March 2026, says two quiz attempts are allowed. Source: Biology 10 course page, section 2.”</p>
+              <p class="lumora-compare-result">The answer uses the current source, shows where it came from and can be checked.</p>
             </div>
           </div>
         `
       },
       {
         type: 'understand',
-        title: 'From Source to Context',
+        title: 'From Source to Answer',
         paragraphs: [
-          'External knowledge lives in source systems: handbooks and documentation, product databases, support tickets, web pages or course materials. An assistant does not use those systems directly. First, content is ingested, cleaned, split into chunks and indexed so it can be retrieved quickly.',
-          'When a question arrives, the retriever selects relevant chunks, attaches source and version metadata, and packs them into the context window. This is the knowledge layer of a context system. The quality of the answer depends on whether the right source was findable and whether the model was told how much authority to give it.',
-          'Choose sources deliberately. Prefer official, maintained sources over informal archives; record update dates and authority level; and enforce access control so users only retrieve what they are permitted to see. Define what happens when retrieval finds nothing — say so and offer a path forward rather than guessing.'
+          'Class information lives in different places: course pages, class notes, teacher handouts, textbooks and school websites. An AI does not read those directly. First, the material is copied, cleaned and split into small sections. The sections are stored in a search index so they can be found quickly.',
+          'When a student asks a question, the assistant searches for the most useful sections, adds the source name and date, and puts them in the AI’s context window. This is the knowledge part of a context system. The answer is only as good as the sources it can find and how trusted they are.',
+          'Choose sources on purpose. Prefer official class pages over old group chats. Record when each source was updated. Make sure students only see material they are allowed to see. If the search finds nothing, say so clearly instead of guessing.'
         ],
         diagrams: [
           {
-            caption: 'How external knowledge reaches the context window',
+            caption: 'How class information reaches the AI',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Sources</div>
+                <div class="lumora-flow-step">Class sources</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Ingest &amp; chunk</div>
+                <div class="lumora-flow-step">Copy &amp; split into sections</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Index</div>
+                <div class="lumora-flow-step">Search index</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Retrieve &amp; cite</div>
+                <div class="lumora-flow-step">Find &amp; cite</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Context</div>
+                <div class="lumora-flow-step">AI context</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'Why keep source metadata?',
-            content: 'A source name, URL, version and date let you judge authority and freshness, show citations to users and debug wrong answers. A retrieved paragraph without provenance is hard to trust or update.'
+            title: 'Why keep details about each source?',
+            content: 'The source name, link, version and date help you judge whether a fact is current and trustworthy, show citations and fix wrong answers. A copied paragraph with no source is hard to trust or update.'
           },
           {
-            title: 'What makes a source authoritative?',
-            content: 'It is owned by the team responsible for the fact, maintained on a known cadence, and preferred by policy when sources disagree. A stale wiki page should not outrank the current handbook.'
+            title: 'What makes a source trustworthy?',
+            content: 'It is kept up to date by the person responsible for it and is accepted as the official source. For example, the teacher’s current course page should be trusted over an old club handout.'
           }
         ]
       },
       {
         type: 'explore',
         title: 'Source Choices Have Consequences',
-        intro: 'Compare knowledge source configurations for the same assistant.',
+        intro: 'Compare different ways to choose sources for the same study assistant.',
         comparisons: [
           {
-            weak: 'Index every PDF ever shared on the company drive.',
-            strong: 'Index the current handbook and policy pages, tagged with owner, version and review date. Exclude superseded drafts.',
-            note: 'Curated official sources reduce conflicts and stale answers.'
+            weak: 'Use every handout ever shared in the class group chat.',
+            strong: 'Use the current course page, class notes and textbook, with the teacher and update date listed. Leave out old drafts.',
+            note: 'A small set of official sources reduces conflicting and outdated answers.'
           },
           {
-            weak: 'Answer from the most confident-sounding retrieved paragraph.',
-            strong: 'Use the authoritative policy source when sources conflict, and cite the sections used.',
-            note: 'Authority rules tell the model what to do when retrieval returns disagreement.'
+            weak: 'Trust whichever answer sounds most confident.',
+            strong: 'When two sources disagree, use the current official course page and say which source was used.',
+            note: 'A clear rule tells the AI what to do when sources disagree.'
           },
           {
-            weak: 'If nothing is retrieved, answer from general knowledge.',
-            strong: 'If nothing is retrieved from approved sources, say the information is unavailable and offer a human contact or next step.',
-            note: 'A clear fallback prevents invented policies and false confidence.'
+            weak: 'If nothing is found, answer from general knowledge.',
+            strong: 'If no class source covers the question, say the information is unavailable and tell the student to ask the teacher.',
+            note: 'A clear fallback prevents invented rules and false confidence.'
           }
         ]
       },
       {
         type: 'learn',
-        title: 'Building a Knowledge Layer',
+        title: 'Building a Class Knowledge System',
         tabs: [
           {
-            title: 'Source inventory',
-            content: '<p>List the sources that contain the facts users ask about, who owns each one, how often it changes and who may access it. Mark the authoritative source for each topic.</p>'
+            title: 'List your sources',
+            content: '<p>List the places that hold the facts students ask about: course page, class notes, textbook and teacher handouts. Note who owns each one, how often it changes and which source is the official one for each topic.</p>'
           },
           {
-            title: 'Ingestion & chunking',
-            content: '<p>Convert documents to clean text, preserve headings and tables, and split into focused chunks with source, section, version and date metadata. Bad chunks are a leading cause of bad retrieval.</p>'
+            title: 'Prepare the content',
+            content: '<p>Copy the material into clean text, keep headings and tables clear, and split it into short sections. Add the source name, section and update date to each section. Poorly split sections are a common cause of bad search results.</p>'
           },
           {
-            title: 'Retrieval & freshness',
-            content: '<p>Match the question to relevant chunks using semantic and keyword signals, then rerank. Prefer current versions and filter by permissions before anything enters the context.</p>'
+            title: 'Find the right section',
+            content: '<p>Match the student’s question to the most useful sections using both meaning and exact words. Put the best matches first, prefer current versions and hide material the student is not allowed to see.</p>'
           },
           {
-            title: 'Citations & fallback',
-            content: '<p>Ask the model to cite the chunks it used, and only those chunks. When no approved source covers the question, state the gap and route to a person or form.</p>'
+            title: 'Cite and have a fallback',
+            content: '<p>Ask the AI to cite the sections it used, and only those. When no trusted source covers the question, say what is missing and point the student to the teacher or another next step.</p>'
           }
         ]
       },
       {
         type: 'case-study',
         badge: 'Case Study',
-        title: 'Two Policies, Two Answers',
-        eyebrow: 'HR knowledge assistant',
-        scenarioTitle: 'A stale PDF outranks the intranet',
-        situation: 'An HR assistant is asked, “How many days of remote work are employees allowed per week?” It retrieves an old PDF from 2024 that says one day and a current intranet page that says three days. The assistant answers “one day” and cites the PDF.',
+        title: 'Two Study Guides, Two Answers',
+        eyebrow: 'Student study assistant',
+        scenarioTitle: 'An old guide wins by mistake',
+        situation: 'A student asks how many pages the final project must be. The assistant finds an old 2024 guide that says 5 pages and the current 2026 course page that says 8 pages. It answers “5 pages” and cites the old guide.',
         context: [
-          { label: 'Source A', value: 'remote-work-2024.pdf — one day per week, no owner listed' },
-          { label: 'Source B', value: 'intranet/remote-work (updated 2026) — three days per week, owner People Ops' },
-          { label: 'Retriever', value: 'Both chunks returned with equal weight' },
-          { label: 'Outcome', value: 'Outdated answer presented as current policy' }
+          { label: 'Source A', value: 'project-guide-2024.pdf — 5 pages, no owner listed' },
+          { label: 'Source B', value: 'course page (updated 2026) — 8 pages, owned by the teacher' },
+          { label: 'Search result', value: 'Both sections returned with equal priority' },
+          { label: 'Outcome', value: 'An outdated answer presented as current' }
         ],
-        question: 'What is the root cause, and what would you change in the knowledge layer?',
+        question: 'What is the root cause, and what would you change in the knowledge system?',
         reveal: {
-          whatHappened: 'Both versions of the policy were indexed, and neither the retriever nor the instructions carried authority or freshness rules. The assistant treated an outdated source as equally valid.',
-          insight: 'Knowledge quality is not just retrieval accuracy. Source ownership, versioning and precedence decide which chunk should win when the index contains history.',
-          practice: 'Exclude superseded documents from the active index, attach version and owner metadata, and instruct the model to prefer the most recent authoritative source and cite it.'
+          whatHappened: 'Both versions of the guide were in the search index, and neither the search rules nor the instructions said which was current. The AI treated the old guide as equally valid.',
+          insight: 'Good knowledge sources are not just about finding text. Source ownership, version and update dates decide which source should win when an old file is still around.',
+          practice: 'Remove old guides from the active index, add update dates and owners, and tell the AI to prefer the most recent official course page and cite it.'
         }
       },
       {
         type: 'challenge',
         badge: 'Challenge',
-        title: 'Plan a Knowledge Source System',
-        instruction: 'You are building an assistant for a university course. Describe the external sources it should use, how you would keep them current and verify authority, how you would handle permissions or citations, and what the assistant should do when no source covers a question.',
-        hint: 'Cover four areas: authoritative sources, freshness/versioning, access or citation handling, and the no-information fallback.',
-        weakPrompt: 'Let the AI use whatever it knows about the university.',
+        title: 'Plan Where the AI Will Find Answers',
+        instruction: 'You are helping design a study assistant for your class. Describe which trusted sources it should use, how you would keep them up to date, how it should show or limit where information comes from, and what it should do when no source has the answer.',
+        hint: 'Cover four areas: trusted class sources, keeping them current, privacy or citations, and what to do when nothing is found.',
+        weakPrompt: 'Let the AI use whatever it knows about the school.',
         answerCheck: {
           minWords: 25,
           minCriteria: 3,
           criteria: [
-            { label: 'Authoritative sources', any: ['syllabus', 'course', 'document', 'handbook', 'catalog', 'official', 'source', 'notes', 'policy', 'knowledge base', 'website'], required: false },
-            { label: 'Freshness and versioning', any: ['update', 'current', 'version', 'fresh', 'date', 'review', 'stale', 'latest'], required: false },
-            { label: 'Access or citation', any: ['permission', 'access', 'private', 'cite', 'citation', 'source link', 'reference', 'role-based'], required: false },
-            { label: 'No-result fallback', any: ['if no', 'nothing', 'not found', 'missing', 'unavailable', 'unknown', 'cannot find', 'say so', 'fallback', 'instructor', 'escalat'], required: false }
+            { label: 'Trusted sources', any: ['syllabus', 'course', 'document', 'handbook', 'catalog', 'official', 'source', 'notes', 'policy', 'knowledge base', 'website', 'class notes', 'course page', 'teacher', 'textbook', 'rubric', 'school website'], required: false },
+            { label: 'Freshness and versions', any: ['update', 'current', 'version', 'fresh', 'date', 'review', 'stale', 'latest', 'new term', 'remove old', 'outdated'], required: false },
+            { label: 'Access or citation', any: ['permission', 'access', 'private', 'cite', 'citation', 'source link', 'reference', 'role-based', 'own class', 'allowed'], required: false },
+            { label: 'No-result fallback', any: ['if no', 'nothing', 'not found', 'missing', 'unavailable', 'unknown', 'cannot find', 'say so', 'fallback', 'instructor', 'escalat', 'ask the teacher', 'tell the student'], required: false }
           ]
         }
       },
@@ -156,12 +156,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'The model cannot know your current private or changing facts; connect it to external sources.',
-          'Knowledge flows through ingestion, chunking, indexing, retrieval and context packing.',
-          'Authority, freshness, permissions and citations determine whether retrieved facts are trustworthy.',
-          'Define a no-information fallback instead of letting the model guess.'
+          'An AI cannot know your current class rules by itself. Connect it to trusted class sources.',
+          'Class information goes through copying, splitting, indexing, searching and adding to the context.',
+          'Source owners, update dates, privacy and citations decide whether an answer can be trusted.',
+          'Always decide what the assistant should do when no source covers the question.'
         ],
-        skills: ['Source selection', 'Knowledge layering', 'Citation planning'],
+        skills: ['Choosing sources', 'Organizing class knowledge', 'Planning citations'],
         nextLesson: 'lesson-10'
       }
     ]
@@ -172,86 +172,86 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'RAG',
     difficulty: 'Advanced',
     estimatedTime: '25–30 minutes',
-    description: 'Walk a full retrieval-augmented generation pipeline and see where retrieval and grounding fail.',
+    description: 'Follow a retrieval-augmented generation (RAG) pipeline and see how finding the right pages leads to a better answer.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'Retrieve, Then Generate',
-        problem: 'A student asks whether unused printing credit can be carried over to next semester. The answer exists in a policy document and an FAQ, but there are hundreds of pages of campus information. Pasting all of them wastes tokens and buries the answer. RAG retrieves the few relevant passages, then lets the model generate with them.',
-        objective: 'Trace a RAG pipeline and select the evidence a grounded answer needs.',
+        title: 'Find the Right Pages, Then Answer',
+        problem: 'A student asks whether unused printing credit can be carried over to next semester. The answer is in a policy document and an FAQ, but there are hundreds of pages of campus information. Pasting all of them wastes space and buries the answer. RAG finds the few useful passages first, then asks the AI to answer using them.',
+        objective: 'Follow a RAG pipeline and pick the evidence a supported answer needs.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Long-context stuffing</h4>
+              <h4>Paste everything</h4>
               <p class="lumora-prompt-text">“Here is the entire 400-page student handbook. Can unused printing credit be carried over to next semester?”</p>
-              <p class="lumora-compare-result">Expensive, slow, and the relevant policy section competes with hundreds of unrelated pages.</p>
+              <p class="lumora-compare-result">Slow and expensive, and the right rule is buried among hundreds of unrelated pages.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Retrieval-augmented</h4>
-              <p class="lumora-prompt-text">Retrieve the printing policy and printing FAQ → pack them with source labels → ask the model to answer and cite them.</p>
-              <p class="lumora-compare-result">A focused context, a checkable source and room for instructions and the response.</p>
+              <h4>Use RAG</h4>
+              <p class="lumora-prompt-text">Find the printing policy and printing FAQ → add their source labels → ask the AI to answer using them and cite them.</p>
+              <p class="lumora-compare-result">A focused context, a source the student can check and plenty of room for the answer.</p>
             </div>
           </div>
         `
       },
       {
         type: 'understand',
-        title: 'The RAG Pipeline',
+        title: 'How RAG Works, Step by Step',
         paragraphs: [
-          'RAG has two loops. Offline, source documents are ingested and split into chunks, embedded and indexed alongside metadata. Online, a user question is turned into a query, relevant chunks are retrieved and ranked, the best ones are packed into a bounded context, and the model generates an answer grounded in them.',
-          'Retrieval is not one step. A good pipeline may combine semantic search with keyword matching, rerank candidates by relevance, apply filters for source, date or permission, and deduplicate near-identical passages. Only then should chunks consume the context budget.',
-          'Generation must be instructed to use the retrieved evidence, cite it and admit gaps. Each stage has a distinct failure: bad chunks, missed retrieval, poor ranking, irrelevant packing, or a fluent answer that oversteps its sources. Debug by inspecting the retrieved chunks before blaming the model.'
+          'RAG stands for Retrieval-Augmented Generation. In simple words: find the right pages first, then ask the AI to answer using them. There are two parts. First, source documents are copied, split into small sections and stored in a search index. Second, a student’s question is used to search for the best sections, which are added to the AI’s context before it answers.',
+          'Finding the right section takes more than one search. A good system searches by meaning and by exact words, puts the best matches first, removes old or unrelated pages, filters by permission and skips near-duplicate sections. Only then are the chosen sections added to the context.',
+          'The AI must then be told to use the found evidence, cite it and admit when something is missing. Each stage has its own possible failure: badly split sections, missed pages, poor ranking, too much unrelated text or a fluent answer that goes beyond the sources. When a RAG answer is wrong, check the found sections before blaming the AI.'
         ],
         diagrams: [
           {
-            caption: 'The two loops of RAG',
+            caption: 'The two parts of RAG',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Sources → chunk → embed</div>
+                <div class="lumora-flow-step">Sources → split into sections</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Vector + keyword index</div>
+                <div class="lumora-flow-step">Search index</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Retrieve &amp; rerank</div>
+                <div class="lumora-flow-step">Find &amp; rank</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Pack context</div>
+                <div class="lumora-flow-step">Add to context</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Generate + cite</div>
+                <div class="lumora-flow-step">Answer &amp; cite</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'Why combine semantic and keyword retrieval?',
-            content: 'Semantic search handles paraphrases and conceptual matches; keyword or lexical search catches exact error codes, product names and rare terms. Combining them and reranking improves recall without flooding the prompt.'
+            title: 'Why use both meaning and exact words?',
+            content: 'Searching by meaning finds pages that say the same thing in different words. Searching by exact words catches course codes, names and numbers. Using both and ranking the results helps the right page show up without filling the context with unrelated pages.'
           },
           {
-            title: 'How do I know RAG is failing because of retrieval?',
-            content: 'Log the query and retrieved chunks. If the needed passage is absent, tune chunking or retrieval. If the passage is present but the answer ignores or misreads it, fix packing and generation instructions.'
+            title: 'How do I know RAG is failing at the search step?',
+            content: 'Save the question and the sections that were found. If the right page is not there, fix how the pages were split or searched. If the page is there but the answer ignores it, fix the instructions or the order of the sections.'
           }
         ]
       },
       {
         type: 'learn',
-        title: 'RAG Stages and Failure Points',
+        title: 'The RAG Steps and Where They Fail',
         tabs: [
           {
-            title: 'Ingest & chunk',
-            content: '<p>Split source material along meaningful boundaries with source metadata. Chunks that cut tables, split procedures or mix topics hurt retrieval and generation.</p>'
+            title: 'Split the notes',
+            content: '<p>Split material where the topic changes, keeping headings, tables and source details together. A section that cuts a table in half or mixes two topics makes search and answering harder.</p>'
           },
           {
-            title: 'Retrieve & rerank',
-            content: '<p>Fetch candidates with hybrid search, then rerank by relevance and trust. Apply freshness and permission filters before results enter the context.</p>'
+            title: 'Find and rank',
+            content: '<p>Search by meaning and exact words, then put the most useful sections first. Remove old or off-limits pages before anything is added to the context.</p>'
           },
           {
-            title: 'Pack evidence',
-            content: '<p>Deduplicate, order and label selected chunks with source IDs. Leave room for instructions, task and the answer. Exclude low-value candidates instead of filling every token.</p>'
+            title: 'Add the evidence',
+            content: '<p>Remove duplicate sections, label each one with its source and save room for the instructions, question and answer. Leave out less useful results instead of filling all the space.</p>'
           },
           {
-            title: 'Generate & cite',
-            content: '<p>Instruct the model to answer from the provided evidence and cite its source IDs. If the evidence does not support an answer, say what is missing.</p>'
+            title: 'Answer and cite',
+            content: '<p>Tell the AI to answer from the sections provided and cite their source labels. If the sections do not support an answer, say what information is missing.</p>'
           }
         ]
       },
@@ -259,22 +259,22 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'rag-pipeline',
         badge: 'Interactive Lab',
         title: 'RAG Pipeline Builder',
-        heading: 'Run a Grounded Retrieval Pipeline',
-        intro: 'A student asks: “Can unused printing credit be carried over to next semester?” Walk through the pipeline. At the retrieval step, choose only the documents that answer this question.',
+        heading: 'Find the Right Pages, Then Answer',
+        intro: 'A student asks: “Can unused printing credit be carried over to next semester?” Go through the pipeline. At the search step, choose only the pages that answer this question.',
         gate: true,
-        gateMessage: 'Complete the RAG pipeline and pass its retrieval step before continuing.',
+        gateMessage: 'Complete the RAG pipeline and pass its search step before continuing.',
         question: 'Can unused printing credit be carried over to next semester?'
       },
       {
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'RAG retrieves relevant passages first, then generates an answer grounded in them.',
-          'Good pipelines use chunking, hybrid retrieval, reranking, filtering and deduplication.',
-          'Pack the best evidence with source labels instead of filling the context budget.',
-          'Inspect retrieved chunks first when a grounded answer goes wrong.'
+          'RAG finds relevant pages first, then asks the AI to answer using them.',
+          'Good RAG systems split sources clearly, search by meaning and exact words, rank results and remove old pages.',
+          'Add only the best evidence, with source labels, and save space for the answer.',
+          'When a RAG answer is wrong, check which pages were found first.'
         ],
-        skills: ['RAG stages', 'Grounded generation', 'Evidence selection'],
+        skills: ['RAG steps', 'Grounded answers', 'Choosing evidence'],
         nextLesson: 'lesson-11'
       }
     ]
@@ -285,52 +285,52 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'AI Memory Systems',
     difficulty: 'Advanced',
     estimatedTime: '25–30 minutes',
-    description: 'Store durable facts across sessions deliberately — and know what to remember, update or discard.',
+    description: 'Store lasting facts across chats on purpose — and decide what to remember, update or forget.',
     available: true,
     stages: [
       {
         type: 'discover',
         title: 'The Assistant Forgets You Every Session',
-        problem: 'A user tells an assistant, “Remember that I’m building a Flask app with SQLite.” In the next session, the assistant suggests a completely different stack. Without memory, every conversation starts from zero. But storing every utterance creates noise, sensitive data and contradictions.',
-        objective: 'Decide which facts to remember, update or discard as a durable user memory.',
+        problem: 'A student tells a study assistant, “I’m building a Flask app for my attendance project, and I prefer short examples.” In the next chat, the assistant suggests a different tool and gives long explanations. Without memory, every conversation starts from zero. But saving every message would fill memory with greetings, moods and one-off questions.',
+        objective: 'Decide which facts to remember, update or ignore as lasting memory.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Write everything to memory</h4>
-              <p class="lumora-prompt-text">“User is hungry. User prefers Python. User said hello. User wants a refund. User’s project uses Flask.”</p>
-              <p class="lumora-compare-result">Temporary remarks pollute long-term memory and the useful preferences are hard to find.</p>
+              <h4>Save every message</h4>
+              <p class="lumora-prompt-text">“Student is hungry. Student said hi. Student is building a Flask app. Student prefers short examples. Student asked a one-off question.”</p>
+              <p class="lumora-compare-result">Temporary remarks fill memory, and the useful facts are hard to find later.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Curated durable memory</h4>
-              <p class="lumora-prompt-text">“Project stack: FastAPI (updated from Flask). Long-running project: attendance portal.”</p>
-              <p class="lumora-compare-result">A small set of current, relevant facts that genuinely improve future sessions.</p>
+              <h4>Save lasting facts only</h4>
+              <p class="lumora-prompt-text">“Project: attendance app in Flask and SQLite. Preference: short examples. Updated: this week.”</p>
+              <p class="lumora-compare-result">A small set of current, useful facts that improve future chats.</p>
             </div>
           </div>
         `
       },
       {
         type: 'understand',
-        title: 'Memory Is a Lifecycle, Not a Bucket',
+        title: 'Memory Is More Than a Storage Box',
         paragraphs: [
-          'Memory is durable information kept across sessions or beyond the active conversation. Working memory is the current context window; conversation history is the current session; long-term memory holds stable preferences, profile facts, project context and past decisions the user would expect the assistant to retain.',
-          'A memory system has four responsibilities: deciding what to write, updating or deleting stale entries, retrieving relevant memories for the current task, and injecting them compactly into context. Writing is the hardest: most conversational remarks are not durable facts and should never become memory.',
-          'Users need control. Confirm what will be remembered when appropriate, let them inspect or clear their memory, and restrict sensitive data. Memory that is outdated or contradictory is worse than no memory because the model states it confidently.'
+          'Memory is lasting information saved across chats. The context window is what the AI can see right now. Chat history is only the current conversation. Long-term memory holds things a student would expect the assistant to remember: study preferences, project facts and earlier decisions.',
+          'A memory system has four jobs: decide what to save, update or forget old facts, find the useful memories for the current question, and add them neatly to the context. Saving is the hardest part. Most chat messages are not lasting facts and should never become memories.',
+          'Students need control. Tell them what will be remembered when it matters, let them view or clear their memories, and keep private information out. An old or contradictory memory is worse than no memory, because the AI states it with confidence.'
         ],
         diagrams: [
           {
-            caption: 'The memory lifecycle',
+            caption: 'How a memory moves through the system',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Conversation</div>
+                <div class="lumora-flow-step">Chat message</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Candidate fact</div>
+                <div class="lumora-flow-step">Possible fact</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Write / update / discard</div>
+                <div class="lumora-flow-step">Save / update / ignore</div>
                 <div class="lumora-flow-arrow">→</div>
                 <div class="lumora-flow-step">Memory store</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Retrieve &amp; inject</div>
+                <div class="lumora-flow-step">Find &amp; add to context</div>
               </div>
             `
           }
@@ -338,33 +338,33 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         expandable: [
           {
             title: 'What is worth remembering long-term?',
-            content: 'Durable preferences such as language, stack or accessibility needs; stable profile details the user volunteers; long-running project facts and constraints; and decisions that will affect future work. Not greetings, moods, one-off questions or sensitive data.'
+            content: 'Lasting preferences such as short explanations or a preferred study time, stable profile details a student shares, long-running project facts and rules, and decisions that affect future work. Not greetings, moods, one-off questions or private information.'
           },
           {
-            title: 'How should memory conflicts be handled?',
-            content: 'When a user changes a durable fact, update the existing memory instead of adding a second contradictory card. Keep timestamps and source, and prefer the most recent explicit user statement.'
+            title: 'What if a new fact disagrees with memory?',
+            content: 'When a student changes a lasting fact, update the old memory instead of adding a second conflicting one. Keep the date, and trust the student’s most recent clear statement.'
           }
         ]
       },
       {
         type: 'explore',
         title: 'Three Responses to a New Fact',
-        intro: 'The same assistant receives different messages. Decide whether each is memory-worthy.',
+        intro: 'The same assistant receives different messages. Decide whether each one belongs in lasting memory.',
         comparisons: [
           {
-            weak: 'Store every message as a memory card.',
-            strong: '“Remember: I use Flask and SQLite for my project.” → write a durable project-stack memory.',
-            note: 'Explicit durable preferences and project facts are the core of long-term memory.'
+            weak: 'Save every message as a memory.',
+            strong: 'Student: “I’m building a Flask app for my attendance project.” → Save a lasting project fact.',
+            note: 'Clear preferences and project facts are the core of long-term memory.'
           },
           {
-            weak: 'Keep the old memory silently.',
-            strong: '“Actually, I switched the project to FastAPI.” → update the existing stack memory to FastAPI.',
-            note: 'Updates replace stale facts; otherwise future sessions retrieve conflicting stacks.'
+            weak: 'Keep the old memory and add the new one.',
+            strong: 'Student: “Actually, I’m switching the project to FastAPI.” → Update the saved project fact to FastAPI.',
+            note: 'Updates replace old facts. Keeping both would give future chats two conflicting answers.'
           },
           {
-            weak: 'Remember “I’m hungry” forever.',
-            strong: 'Treat “I’m hungry” as temporary conversation, not memory. Discard it.',
-            note: 'Most utterances are not durable and should not spend memory or context tokens.'
+            weak: 'Save “I’m hungry” forever.',
+            strong: 'Treat “I’m hungry — let’s finish later” as temporary chat and ignore it.',
+            note: 'Most messages are not lasting facts and should not use memory or context space.'
           }
         ]
       },
@@ -373,20 +373,20 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         title: 'Designing Long-Term Memory',
         tabs: [
           {
-            title: 'What to store',
-            content: '<p>Store compact, durable facts with a type: preference, profile, project or decision. Each entry should be understandable without the original chat and include when it was learned.</p>'
+            title: 'What to save',
+            content: '<p>Save short, lasting facts with a type: preference, profile, project or decision. Each memory should make sense without the original chat and include when it was learned.</p>'
           },
           {
-            title: 'Write, update, delete',
-            content: '<p>Prefer updating an existing entry over duplicating. Delete sensitive or incorrect entries on request. Avoid writing inferred facts as if the user stated them.</p>'
+            title: 'Save, update, forget',
+            content: '<p>Update an existing memory instead of making a duplicate. Delete sensitive or wrong memories when asked. Never save a guess as if the student said it.</p>'
           },
           {
-            title: 'Retrieve & inject',
-            content: '<p>Retrieve only memories relevant to the current request, and inject them as labelled facts separate from instructions and retrieved documents. Cap the number and size.</p>'
+            title: 'Find and add to context',
+            content: '<p>Use only memories that help with the current question, and label them as saved facts separate from instructions and class notes. Limit how many are added.</p>'
           },
           {
-            title: 'Explainability & control',
-            content: '<p>Users should be able to see what is remembered and clear it. Visually distinct memory use helps them understand why an assistant knows something about them.</p>'
+            title: 'Explain and give control',
+            content: '<p>Students should be able to see what is remembered and clear it. Showing when memory is being used helps them understand why the assistant knows something about them.</p>'
           }
         ]
       },
@@ -394,8 +394,8 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'memory-simulator',
         badge: 'Interactive Lab',
         title: 'Memory Simulator',
-        heading: 'Run a Session Memory Update',
-        intro: 'Help an assistant decide what to do with new information during a project chat. Choose an action for each message, check your memory plan, then continue the conversation to confirm the assistant remembers what matters.',
+        heading: 'Decide What the Assistant Should Remember',
+        intro: 'Help an assistant decide what to do with new information during a project chat. Choose an action for each message, check your memory plan, then continue the conversation to see what the assistant remembers.',
         gate: true,
         gateMessage: 'Review the memory decisions and check your plan before continuing.'
       },
@@ -403,12 +403,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Memory carries durable facts beyond the current conversation; working context does not.',
-          'Decide deliberately whether a new fact is written, updated or discarded.',
-          'Avoid duplicate and contradictory memories by updating existing entries.',
-          'Retrieve only relevant memories and give users visibility and control.'
+          'Memory saves lasting facts across chats. The context window only holds what the AI sees now.',
+          'Decide on purpose whether a new fact should be saved, updated or ignored.',
+          'Update old memories instead of creating duplicates and contradictions.',
+          'Use only relevant memories, and let students see and control what is saved.'
         ],
-        skills: ['Memory design', 'Write/update policy', 'Long-term context'],
+        skills: ['Designing memory', 'Deciding what to save', 'Using long-term context'],
         nextLesson: 'lesson-12'
       }
     ]
@@ -419,103 +419,103 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Context Compression',
     difficulty: 'Advanced',
     estimatedTime: '20–25 minutes',
-    description: 'Fit more useful signal into the context budget by extracting and compressing facts without losing what matters.',
+    description: 'Fit more useful information into the context budget by keeping key facts and removing filler.',
     available: true,
     stages: [
       {
         type: 'discover',
         title: 'When the Budget Runs Out',
-        problem: 'A support conversation has 45 turns, six pasted logs and three policy excerpts. Most sentences are small talk, repeated context or raw tool output. Before the assistant can solve the case, the window is full — and the original refund details are buried.',
-        objective: 'Compress a long support context while preserving every decision-critical fact.',
+        problem: 'A student chats with an AI for an hour while planning a group presentation. The chat has 45 messages, old drafts and repeated questions. Most of it is greetings, repeated plans or filler. Before the next group member takes over, the history is full — and the slide deadline and source rule are buried.',
+        objective: 'Compress a long group-project chat while keeping every fact that affects the task.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Full transcript</h4>
-              <p class="lumora-prompt-text">“Hi! … Thanks for reaching out … I tried refreshing … here is the same order number again … (4,000 tokens)”</p>
-              <p class="lumora-compare-result">The real facts — order number, delivery date, defect, total and policy deadline — are hard to find.</p>
+              <h4>Full chat</h4>
+              <p class="lumora-prompt-text">“Hi! … Thanks … I tried sending the slides again … can you repeat the plan? … (4,000 tokens)”</p>
+              <p class="lumora-compare-result">The real facts — slide limit, due date, presentation day and source rule — are hard to find.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Compressed context</h4>
-              <p class="lumora-prompt-text">“Order #4821 · delivered March 3 · item arrived cracked · total $64 · refund requested. Policy: photo required for damaged items over $50; refund window closes March 17.”</p>
-              <p class="lumora-compare-result">Every fact needed for the next reply, in a fraction of the tokens.</p>
+              <h4>Compressed handoff</h4>
+              <p class="lumora-prompt-text">“Task: 5-minute group presentation on renewable energy. 6 slides. Slides due Friday, May 10. Present Monday, May 13. Rule: cite every fact or graph. 3 students.”</p>
+              <p class="lumora-compare-result">Everything needed for the next step, in far fewer tokens.</p>
             </div>
           </div>
         `
       },
       {
         type: 'understand',
-        title: 'What to Preserve vs Compress',
+        title: 'What to Keep and What to Cut',
         paragraphs: [
-          'Compression is selective: keep what changes a decision and compress or remove what does not. Names, IDs, dates, explicit user constraints, decisions and policy deadlines are high-value facts. Greetings, repetitions, filler, tangents and raw payloads whose useful result has been captured are low-value.',
-          'There are two broad approaches. Extractive compression keeps exact quotes and drops everything else, which preserves precision. Abstractive compression rewrites into a tight summary, which saves more tokens but can lose nuance or hallucinate. For critical rules, extract exact wording; for narrative history, summarize.',
-          'A structured state is often the best compression: a small labelled object with goal, confirmed facts, constraints, decisions and open questions. Update it as the conversation evolves and send that state instead of the full transcript. Always measure the result against a token budget so compression does not quietly expand.'
+          'Compression means choosing what to keep. Names, dates, deadlines, rules, decisions and exact wording that must not change are high-value facts. Greetings, repeated explanations, filler, off-topic chat and long outputs whose useful part is already saved are low-value.',
+          'There are two common ways to compress. Extractive compression keeps important lines word for word and drops the rest, which keeps them accurate. Summary compression rewrites the rest in fewer words, which saves more space but can lose detail. For critical rules, keep exact wording. For long chat, summarize.',
+          'A simple fact sheet is often the best compression: a short labelled list with the task, facts, rules, decisions and open questions. Update it as the chat goes on and pass that on instead of the full conversation. Always check the result against the token budget so compression does not secretly grow.'
         ],
         diagrams: [
           {
-            caption: 'Compressing a context under a token budget',
+            caption: 'Compressing context to fit the token budget',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Raw context</div>
+                <div class="lumora-flow-step">Full context</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Extract essentials</div>
+                <div class="lumora-flow-step">Keep the essentials</div>
                 <div class="lumora-flow-arrow">→</div>
                 <div class="lumora-flow-step">Draft summary</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Deduplicate &amp; trim</div>
+                <div class="lumora-flow-step">Remove duplicates</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Verify facts &amp; budget</div>
+                <div class="lumora-flow-step">Check facts &amp; budget</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'What signals that compression went too far?',
-            content: 'The model asks for information already provided, can no longer trace a constraint, invents specifics that were removed, or gives a different answer to the same question. Keep exact IDs, dates and rule wording when nuance matters.'
+            title: 'What shows that compression went too far?',
+            content: 'The AI asks for facts you already gave it, forgets a rule, invents details that were removed, or gives a different answer to the same question. Keep exact names, dates, numbers and rule wording when they matter.'
           },
           {
-            title: 'Does compression replace history management?',
-            content: 'They overlap. History management decides which turns to keep, summarize or drop. Compression is the broader tool: it can also shrink retrieved documents, tool output, memory and instructions, and it checks the whole context against the budget.'
+            title: 'How is this different from managing chat history?',
+            content: 'Managing chat history decides which messages to keep, summarize or remove. Compression is the wider idea: it can also shorten class notes, tool results, memory and instructions, and it checks everything against the budget.'
           }
         ]
       },
       {
         type: 'explore',
-        title: 'Same Case, Different Density',
-        intro: 'Compare a raw passage with two compression strategies.',
+        title: 'Same Case, Different Length',
+        intro: 'Compare a long draft with two ways of compressing it.',
         comparisons: [
           {
-            weak: '“The customer ordered a refund request because the item arrived cracked. It was delivered on March 3, the order total was $64, and a photo is required for damaged items over $50.”',
-            strong: 'Order #4821 · delivered March 3 · item cracked · total $64 · refund requested. Policy: photo required for damaged items over $50; refund window closes March 17.',
-            note: 'Structured facts keep every decision detail in fewer tokens.'
+            weak: '“The group talked about making a presentation on renewable energy. Someone said it should be about five minutes, and there was a limit of six slides. The slides are due on Friday, and the presentation is on Monday. The teacher wants sources for facts and graphs.”',
+            strong: '5-minute group presentation on renewable energy · 6 slides · slides due Friday, May 10 · present Monday, May 13 · cite every fact or graph.',
+            note: 'A short fact list keeps every important detail in fewer words.'
           },
           {
-            weak: '“I think the customer might have an order and there was some issue with the item and a refund may have been mentioned.”',
-            strong: 'Order #4821, delivered March 3, item arrived cracked, total $64. Refund window closes March 17; photo required for damaged items over $50.',
-            note: 'A vague summary loses identifiers, dates and policy rules. Compress wording, never the facts that change the outcome.'
+            weak: '“I think there was something about a presentation and some slides and maybe a deadline soon.”',
+            strong: '5-minute group presentation on renewable energy · 6 slides · slides due Friday, May 10 · present Monday, May 13 · cite every fact or graph.',
+            note: 'A vague summary loses numbers, dates and rules. Shorten the wording, never the facts that change the task.'
           }
         ]
       },
       {
         type: 'learn',
-        title: 'Compression Tactics',
+        title: 'Ways to Compress Context',
         tabs: [
           {
-            title: 'Extractive trimming',
-            content: '<p>Pull out exact sentences, quotes and rule text that must stay precise. Drop surrounding narrative. Ideal for policy clauses, constraints and contract terms.</p>'
+            title: 'Keep exact key lines',
+            content: '<p>Pull out exact sentences, rules or numbers that must stay accurate. Drop the surrounding chat. This works well for class rules, deadlines and assignment requirements.</p>'
           },
           {
-            title: 'Abstractive summary',
-            content: '<p>Rewrite long context into short factual prose or bullets. Best for narrative history and long chains of conversation. Verify names, numbers and commitments after summarizing.</p>'
+            title: 'Write a short summary',
+            content: '<p>Rewrite long chat into short factual points. This works best for conversations and planning. Check names, numbers and promises after summarizing.</p>'
           },
           {
-            title: 'Structured state',
-            content: '<p>Maintain fields like goal, facts, constraints, decisions, sources and open questions. Update incrementally so the prompt carries the current state rather than the whole transcript.</p>'
+            title: 'Use a fact sheet',
+            content: '<p>Keep fields like task, facts, rules, decisions, sources and open questions. Update it as you go so the prompt carries the current facts instead of the whole chat.</p>'
           },
           {
-            title: 'Budgets and verification',
-            content: '<p>Allocate token targets per block, count before sending and re-check that critical facts survived. A compressed context should be smaller and still answer the same questions.</p>'
+            title: 'Check the budget',
+            content: '<p>Set a token target for each part, count before sending and check that key facts survived. A compressed context should be smaller and still answer the same questions.</p>'
           }
         ]
       },
@@ -523,8 +523,8 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'compression-lab',
         badge: 'Interactive Lab',
         title: 'Compression Lab',
-        heading: 'Compress a Support Handoff',
-        intro: 'A long customer support chat must fit a tight handoff summary. Select every essential fact and drop filler, while keeping the compressed context within its token budget.',
+        heading: 'Compress a Group-Project Handoff',
+        intro: 'A long group-project chat must fit a tight handoff summary. Keep every essential fact and drop filler, while keeping the compressed context within its token budget.',
         gate: true,
         gateMessage: 'Compress the handoff under budget and check it before continuing.'
       },
@@ -532,12 +532,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Compression keeps decision-critical facts and shrinks filler, repetition and raw payloads.',
-          'Extract exact wording for rules and identifiers; summarize narrative context.',
-          'Structured state is a durable compressed form of a conversation.',
-          'Verify that critical facts survive and that the result meets the token budget.'
+          'Compression keeps facts that affect the task and removes filler, repetition and long raw text.',
+          'Keep exact wording for rules, dates and names. Summarize long chat.',
+          'A simple fact sheet is a lasting compressed version of a conversation.',
+          'Check that key facts survived and that the result fits the token budget.'
         ],
-        skills: ['Context compression', 'Structured summarization', 'Budget management'],
+        skills: ['Compressing context', 'Structured summaries', 'Managing budgets'],
         nextLesson: 'lesson-13'
       }
     ]

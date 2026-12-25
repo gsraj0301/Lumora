@@ -53,9 +53,9 @@
   // ------------------------------------------------------------------
   const CW_LABELS = {
     instructions: 'Instructions',
-    history: 'Conversation history',
-    documents: 'Retrieved documents',
-    memory: 'Memory'
+    history: 'Chat history',
+    documents: 'Class notes',
+    memory: 'Saved study facts'
   };
 
   const CW_COLORS = {
@@ -66,12 +66,12 @@
   };
 
   const CW_HISTORY_ITEMS = [
-    { id: 'h1', label: 'Project setup', detail: "User's app is a Flask attendance tracker using SQLite.", tokens: 600, critical: true },
-    { id: 'h2', label: 'Install explanation', detail: 'Assistant explained how to install Python and pip.', tokens: 500, critical: false },
-    { id: 'h3', label: 'Current bug', detail: 'Duplicate roll number causes an IntegrityError during database insertion.', tokens: 700, critical: true },
+    { id: 'h1', label: 'Project setup', detail: "The student’s app is a Flask attendance tracker using SQLite.", tokens: 600, critical: true },
+    { id: 'h2', label: 'Install explanation', detail: 'The assistant explained how to install Python and pip.', tokens: 500, critical: false },
+    { id: 'h3', label: 'Current bug', detail: 'Entering the same roll number twice causes a database error.', tokens: 700, critical: true },
     { id: 'h4', label: 'Small talk', detail: 'Chat about lunch and the weather.', tokens: 400, critical: false },
     { id: 'h5', label: 'Hard constraint', detail: 'Attendance reports must load in under 2 seconds and work offline.', tokens: 500, critical: true },
-    { id: 'h6', label: 'Repeated setup', detail: 'Assistant repeated the same setup steps a third time.', tokens: 300, critical: false }
+    { id: 'h6', label: 'Repeated setup', detail: 'The assistant repeated the same setup steps a third time.', tokens: 300, critical: false }
   ];
 
   function cwHistoryCost(item, action) {
@@ -360,14 +360,14 @@
   // 2. Context Selection Game (flagship)
   // ------------------------------------------------------------------
   const SELECTION_FACTS = [
-    { id: 'python', label: 'The developer knows basic Python.', relevant: true },
+    { id: 'python', label: 'The student knows basic Python.', relevant: true },
     { id: 'flask', label: 'The app is built with Flask.', relevant: true },
     { id: 'sqlite', label: 'Attendance records are stored in SQLite.', relevant: true },
     { id: 'error', label: 'An error happens during database insertion.', relevant: true },
     { id: 'python312', label: 'The app runs on Python 3.12.', relevant: true },
-    { id: 'movie', label: 'The developer’s favorite movie is Interstellar.', relevant: false },
-    { id: 'lunch', label: 'The team’s lunch order is scheduled for noon.', relevant: false },
-    { id: 'wifi', label: 'The office Wi-Fi password changed last month.', relevant: false }
+    { id: 'movie', label: 'The student’s favorite movie is Interstellar.', relevant: false },
+    { id: 'lunch', label: 'The student’s lunch break is at noon.', relevant: false },
+    { id: 'wifi', label: 'The classroom Wi-Fi password changed last month.', relevant: false }
   ];
 
   function renderSelectionGame(stage) {
@@ -421,7 +421,7 @@
       root.innerHTML = `
         <div class="ctxw-case-brief">
           <span class="ctxw-kicker">The request</span>
-          <p>${stage.scenario || 'A developer asks for help debugging a Flask attendance app.'}</p>
+          <p>${stage.scenario || 'A student asks for help debugging a Flask attendance app.'}</p>
           <p class="ctxw-question"><strong>${stage.question || 'Which facts should be included in the context you send to the AI?'}</strong></p>
         </div>
         <div class="ctxw-fact-grid" role="group" aria-label="Facts to consider">${factButtons}</div>
@@ -540,9 +540,9 @@
       const passed = missing.length === 0 && wrong.length === 0;
       let message = '';
       if (passed) {
-        message = 'Memory policy verified. The assistant remembers durable facts, ignores noise, and updates stale information.';
+        message = 'Memory plan verified — the assistant remembers useful project facts, ignores temporary remarks and updates old facts.';
       } else if (missing.length) {
-        message = 'Choose a memory action for every message before testing the next session.';
+        message = 'Choose a memory action for every message before checking the next session.';
       } else {
         const firstWrong = wrong[0];
         const chosen = firstWrong.options.find(o => o.id === state.choices[firstWrong.id]);
@@ -620,7 +620,7 @@
       root.innerHTML = `
         <div class="ctxw-session-banner">
           <span class="ctxw-kicker">Session 1</span>
-          <p>Three messages arrive while the user works with the assistant. Decide what belongs in long-term memory.</p>
+          <p>Three messages arrive while a student works on a project with the assistant. Decide what belongs in long-term memory.</p>
         </div>
         <div class="ctxw-decision-list">${cards}</div>
         ${feedback}
@@ -759,7 +759,7 @@
             <span class="ctxw-kicker">Search</span>
             <p>The question is turned into a search query against the trusted knowledge base.</p>
             <div class="ctxw-search-query"><strong>Search:</strong> printing credit carry over next semester policy</div>
-            <p class="ctxw-muted-text">The knowledge base returns candidate documents. They are not all equally useful.</p>
+            <p class="ctxw-muted-text">The search returns four possible pages. Not all of them answer the question.</p>
             <div class="ctxw-actions">
               <button type="button" class="lumora-btn lumora-btn--outline lumora-btn--small" data-rag-action="back">Back</button>
               <button type="button" class="lumora-btn lumora-btn--primary lumora-btn--small" data-rag-action="next">Review results</button>
@@ -920,50 +920,50 @@
     {
       id: 'instructions',
       label: 'Instructions',
-      role: 'Durable rules',
-      sample: 'You are a patient Python tutor. Keep explanations concise and never write the full homework solution.',
-      explanation: 'Instructions define the assistant’s role, rules and boundaries. They are the most stable part of the context system.',
-      mistake: 'A long list of vague rules makes priority unclear. Keep rules specific and testable.'
+      role: 'Lasting rules',
+      sample: 'You are a patient study helper. Explain ideas step by step and do not give away full homework answers.',
+      explanation: 'Instructions set the assistant’s role, rules and limits. They are the part of the context that changes least often.',
+      mistake: 'A long list of vague rules makes the important rules hard to find. Keep rules clear and easy to test.'
     },
     {
       id: 'task',
       label: 'Task',
       role: 'What to do now',
-      sample: 'Explain why this function returns duplicates and give one hint before the fix.',
-      explanation: 'The task turns the user’s request into a concrete action. A sharp task reduces guessing.',
-      mistake: 'Burying the real question under background story makes the model work harder to find the goal.'
+      sample: 'Explain why my science answer is wrong and give one hint before showing the correction.',
+      explanation: 'The task turns the student’s question into a clear job for the AI. A clear task means less guessing.',
+      mistake: 'Burying the real question under background makes it harder for the AI to find the goal.'
     },
     {
       id: 'knowledge',
-      label: 'Knowledge',
-      role: 'External facts',
-      sample: 'Retrieved excerpt: Python sets store unique values and preserve no duplicate entries.',
-      explanation: 'Knowledge adds facts the model should rely on: documents, database rows or API results. Cite sources where accuracy matters.',
-      mistake: 'Pasting whole documents adds noise. Retrieve and include only the passages that answer the question.'
+      label: 'Class notes',
+      role: 'Facts for this question',
+      sample: 'Class notes: plants use sunlight, water and carbon dioxide to make glucose during photosynthesis.',
+      explanation: 'Class notes add the facts the AI should rely on, such as course pages, notes or textbook sections. Name the source where accuracy matters.',
+      mistake: 'Adding whole documents creates noise. Include only the sections that help answer the question.'
     },
     {
       id: 'history',
-      label: 'History',
-      role: 'Recent turns',
-      sample: 'User: I tried using a list. Assistant: Did you check for duplicates before appending?',
-      explanation: 'Recent conversation keeps the interaction coherent by carrying references, decisions and unresolved questions forward.',
-      mistake: 'Keeping every old turn crowds out current instructions and raises token cost.'
+      label: 'Recent chat',
+      role: 'Recent messages',
+      sample: 'Student: I matched sunlight and water. Helper: Good — which gas do plants also need?',
+      explanation: 'Recent chat keeps the conversation on track by remembering what was already said, decided or asked.',
+      mistake: 'Keeping every old message crowds out current instructions and uses up space.'
     },
     {
       id: 'memory',
       label: 'Memory',
       role: 'Persistent facts',
-      sample: 'Profile: second-year student · prefers beginner explanations · project uses Python 3.12.',
-      explanation: 'Memory carries durable preferences, profile facts and project state across sessions instead of relying on the user to repeat them.',
-      mistake: 'Storing temporary small talk or stale facts pollutes future context and can contradict newer information.'
+      sample: 'Profile: Year 10 student · prefers short examples · revising for Friday’s biology quiz.',
+      explanation: 'Memory keeps lasting preferences, profile details and project facts across chats so the student does not have to repeat them.',
+      mistake: 'Saving small talk or old facts adds noise to future chats and can contradict newer information.'
     },
     {
       id: 'output',
-      label: 'Output contract',
+      label: 'Answer format',
       role: 'Expected shape',
-      sample: 'Return: 1) likely cause in two sentences, 2) one hint, 3) corrected function in a code block.',
-      explanation: 'The output contract tells the model how to structure the response so it is easy to check and use.',
-      mistake: 'Leaving the format implicit produces rambling answers or the wrong structure for the task.'
+      sample: 'Return: 1) the likely mistake in two sentences, 2) one hint, 3) the corrected answer in a short paragraph.',
+      explanation: 'The answer format tells the AI how to shape its reply so it is easy to check and use.',
+      mistake: 'Leaving the format unclear produces rambling answers or the wrong structure for the task.'
     }
   ];
 
@@ -1020,12 +1020,12 @@
   // 6. Context Priority Triage (supporting gated lab)
   // ------------------------------------------------------------------
   const PRIORITY_ITEMS = [
-    { id: 'docs', label: 'Relevant documentation', detail: 'SQLite UNIQUE constraint reference and Flask error-handling notes.' },
-    { id: 'task', label: 'Task and output format', detail: 'Find why duplicate submissions fail and return a fix with a test.' },
-    { id: 'style', label: 'Optional style preference', detail: 'Prefer short comments in code examples.' },
-    { id: 'error', label: 'Current error and reproduction steps', detail: 'Submitting a duplicate roll number raises IntegrityError on insert.' },
-    { id: 'state', label: 'Current project state', detail: 'Flask app with SQLite; attendance form posts to /mark.' },
-    { id: 'noise', label: 'Old marketing slogan', detail: '“Attendance made fun!” from a planning document.' }
+    { id: 'docs', label: 'Useful class notes', detail: 'The current course page section and a worked example.' },
+    { id: 'task', label: 'Task and output format', detail: 'Plan a three-day revision timetable and return a table with morning, afternoon and evening rows.' },
+    { id: 'style', label: 'Optional style preference', detail: 'Use a cheerful, encouraging tone in the plan.' },
+    { id: 'error', label: 'Hard limits', detail: 'Exam dates May 3–5; six hours of study; one subject must be reviewed in the morning.' },
+    { id: 'state', label: 'Saved study facts', detail: 'Maths tutor on May 4 at 3 PM; group quiz on May 3.' },
+    { id: 'noise', label: 'Old club slogan', detail: '“Study hard, dream big!” from a 2019 poster.' }
   ];
 
   function renderContextPriority(stage) {
@@ -1061,11 +1061,11 @@
       const passed = topOk && lastOk;
       let message = '';
       if (passed) {
-        message = 'Priority looks right. Task and current failure come first, relevant state follows, and the irrelevant slogan stays last.';
+        message = 'Priority looks right. The task and hard limits come first, useful study facts follow, and the old slogan stays last.';
       } else {
         const problems = [];
-        if (!topOk) problems.push('put the task first and the current error second');
-        if (!lastOk) problems.push('move the irrelevant marketing slogan to the end');
+        if (!topOk) problems.push('put the task first and the hard limits second');
+        if (!lastOk) problems.push('move the old club slogan to the end');
         message = 'Not quite — ' + problems.join(' and ') + '.';
       }
       return { passed: passed, message: message };
@@ -1165,13 +1165,13 @@
   // 7. Compression Lab (supporting gated lab)
   // ------------------------------------------------------------------
   const COMPRESSION_ITEMS = [
-    { id: 'goal', label: 'Customer wants a refund for order #4821; the item arrived cracked.', tokens: 35, essential: true },
-    { id: 'date', label: 'Order delivered on March 3; refund window closes March 17.', tokens: 30, essential: true },
-    { id: 'policy', label: 'Policy: a photo is required for damaged items over $50.', tokens: 28, essential: true },
-    { id: 'total', label: 'Order total was $64.', tokens: 15, essential: true },
-    { id: 'greeting', label: 'Customer greeted the agent and asked about their day.', tokens: 20, essential: false },
-    { id: 'apology', label: 'Agent apologized three times and restated the issue twice.', tokens: 45, essential: false },
-    { id: 'weather', label: 'They chatted about the weather and weekend plans.', tokens: 40, essential: false }
+    { id: 'goal', label: 'The group needs a 5-minute class presentation on renewable energy for Friday.', tokens: 35, essential: true },
+    { id: 'date', label: 'Slides are due Friday, May 10; the class presentation is Monday, May 13.', tokens: 30, essential: true },
+    { id: 'policy', label: 'Teacher’s rule: every slide that uses a fact or graph must include its source.', tokens: 28, essential: true },
+    { id: 'total', label: 'The presentation must have exactly 6 slides.', tokens: 15, essential: true },
+    { id: 'greeting', label: 'Group members said hello and asked about each other’s day.', tokens: 20, essential: false },
+    { id: 'apology', label: 'The assistant restated the same slide plan three times.', tokens: 45, essential: false },
+    { id: 'weather', label: 'They talked about the weather and weekend plans.', tokens: 40, essential: false }
   ];
 
   function renderCompressionLab(stage) {
@@ -1238,12 +1238,12 @@
 
       const feedback = state.checked
         ? `<div class="lumora-feedback ${state.passed ? 'lumora-feedback--success' : 'lumora-feedback--error'}" id="compress-feedback" role="status">${esc(state.message)}</div>`
-        : '<div class="ctxw-status" id="compress-feedback" role="status">Drop low-value details until the summary fits the budget without losing essential facts.</div>';
+        : '<div class="ctxw-status" id="compress-feedback" role="status">Drop low-value details until the handoff fits the budget without losing essential facts.</div>';
 
       root.innerHTML = `
         <div class="ctxw-case-brief">
-          <span class="ctxw-kicker">Support handoff</span>
-          <p>${stage.scenario || 'The next support agent needs the facts that resolve a refund request — not the whole chat transcript.'}</p>
+          <span class="ctxw-kicker">Group project handoff</span>
+          <p>${stage.scenario || 'The next group member needs the facts that will finish the presentation — not the whole chat.'}</p>
         </div>
         <div class="ctxw-budget-row">
           <span>Before: <strong>${formatNumber(totalTokens)}</strong> tokens</span>
@@ -1307,10 +1307,10 @@
   // 8. Dynamic Context Lab (supporting gated lab)
   // ------------------------------------------------------------------
   const DYNAMIC_ITEMS = [
-    { id: 'time', label: 'Current date and time (live)', detail: 'Tuesday, 2:30 PM local time', needed: true },
-    { id: 'timezone', label: 'User timezone (live profile)', detail: 'Asia/Kolkata (UTC+5:30)', needed: true },
-    { id: 'calendar', label: 'Today’s calendar events (live)', detail: '3:00 PM project review; 5:30 PM gym', needed: true },
-    { id: 'stale', label: 'Cached schedule from last week', detail: 'Monday tasks and old meeting times', needed: false },
+    { id: 'time', label: 'Current day and time (live)', detail: 'Tuesday, 2:30 PM local time', needed: true },
+    { id: 'timezone', label: 'Student timezone (live profile)', detail: 'Asia/Kolkata (UTC+5:30)', needed: true },
+    { id: 'calendar', label: 'Today’s classes and deadlines (live)', detail: 'Biology 3:00 PM in Lab 2 (room changed); history essay due 5:00 PM', needed: true },
+    { id: 'stale', label: 'Cached timetable from last week', detail: 'Monday classes and old room numbers', needed: false },
     { id: 'weather', label: 'Weekend weather forecast', detail: 'Saturday: light rain', needed: false }
   ];
 
@@ -1386,8 +1386,8 @@
       root.innerHTML = `
         <div class="ctxw-case-brief">
           <span class="ctxw-kicker">Request at 2:30 PM</span>
-          <p><strong>User:</strong> “What should I focus on next?”</p>
-          <p>The prompt template is ready. Inject the context that should be fresh at request time.</p>
+          <p><strong>Student:</strong> “What should I focus on next?”</p>
+          <p>The prompt template is ready. Add the facts that should be fresh at request time.</p>
         </div>
         <div class="ctxw-section-label">Context sources</div>
         <div class="ctxw-fact-grid">${itemButtons}</div>
@@ -1396,7 +1396,7 @@
         <div class="ctxw-context-preview">
           <span class="ctxw-preview-label">Injected prompt preview</span>
           <div class="ctxw-template">
-            <p>You are a scheduling assistant. Help the user decide what to focus on next. Use only the live context below.</p>
+            <p>You are a study planning assistant. Help the student decide what to focus on next. Use only the live context below.</p>
             <ul class="ctxw-preview-list" id="dyn-preview">${contextLines}</ul>
             <p><strong>Freshness rule:</strong> ${freshnessLine}</p>
           </div>
@@ -1473,41 +1473,41 @@
     {
       id: 'plan',
       title: 'Plan',
-      observation: 'The agent needs to turn the user’s request into a plan and choose a tool.',
-      question: 'What belongs in the agent’s context before it acts?',
+      observation: 'The agent needs to turn the group’s request into a plan and choose a tool.',
+      question: 'What does the agent need before it starts?',
       options: [
-        { id: 'goal', label: 'Goal, constraints, output format and available tool schemas', correct: true, feedback: 'Right — the agent needs the goal, boundaries and tool definitions before it can plan.' },
-        { id: 'everything', label: 'Every prior session transcript in full', correct: false, feedback: 'That adds cost and noise. Keep only what shapes this task.' }
+        { id: 'goal', label: 'The goal, rules, output format and details of the tools it can use', correct: true, feedback: 'Right — the agent needs the goal, limits and tool details before it can plan.' },
+        { id: 'everything', label: 'Every chat from every past session in full', correct: false, feedback: 'That adds cost and noise. Keep only what matters for this task.' }
       ]
     },
     {
       id: 'search',
       title: 'Search',
-      observation: 'The search tool returns 12 pages of raw HTML.',
-      question: 'What should the agent keep after the tool call?',
+      observation: 'The search tool returns 12 long web pages.',
+      question: 'What should the agent keep after the search?',
       options: [
-        { id: 'condense', label: 'Condensed facts, source URLs and open questions', correct: true, feedback: 'Good — observations should be compressed into useful state, not pasted wholesale.' },
-        { id: 'raw', label: 'All 12 raw pages in full, forever', correct: false, feedback: 'Raw tool output quickly overwhelms the context window.' }
+        { id: 'condense', label: 'Short facts, source links and open questions', correct: true, feedback: 'Good — tool results should be shortened into useful notes, not pasted in full.' },
+        { id: 'raw', label: 'All 12 raw pages in full, forever', correct: false, feedback: 'Raw tool output quickly fills the context window.' }
       ]
     },
     {
       id: 'update',
       title: 'Update',
-      observation: 'The agent has collected two competitor profiles and still needs a third.',
-      question: 'How should the scratchpad change?',
+      observation: 'The agent has notes on two study apps and still needs the third.',
+      question: 'How should its notes change?',
       options: [
-        { id: 'state', label: 'Update structured state: completed sources, remaining tasks and findings', correct: true, feedback: 'Exactly — a compact state object keeps the loop on track across steps.' },
-        { id: 'restart', label: 'Discard the plan and ask the user to start over', correct: false, feedback: 'The agent can continue from saved state; restarting wastes work.' }
+        { id: 'state', label: 'Update the plan: what is done, what is left and key findings', correct: true, feedback: 'Exactly — clear notes keep the loop on track across steps.' },
+        { id: 'restart', label: 'Discard the plan and ask the student to start over', correct: false, feedback: 'The agent can continue from its saved notes. Restarting wastes work.' }
       ]
     },
     {
       id: 'finish',
       title: 'Verify',
-      observation: 'The draft comparison table is ready, but one cell has no source.',
-      question: 'What should the final context and output include?',
+      observation: 'The comparison table is ready, but one cell has no source.',
+      question: 'What should the final answer include?',
       options: [
-        { id: 'verify', label: 'Cite evidence, flag unsupported claims and save a concise result to memory', correct: true, feedback: 'Right — verification and a compact final state close the loop safely.' },
-        { id: 'guess', label: 'Fill the missing cell with a plausible guess', correct: false, feedback: 'A fluent guess is not evidence. Flag the gap or retrieve a source.' }
+        { id: 'verify', label: 'Sources for each claim, a clear note about the missing fact and a short saved result', correct: true, feedback: 'Right — checking sources and saving a short result closes the loop safely.' },
+        { id: 'guess', label: 'A plausible guess for the empty cell', correct: false, feedback: 'A guess is not evidence. Note the gap or find a source.' }
       ]
     }
   ];
@@ -1579,7 +1579,7 @@
       root.innerHTML = `
         <div class="ctxw-case-brief">
           <span class="ctxw-kicker">Agent run</span>
-          <p>${stage.task || 'Task: research three competitors and produce a comparison table with sources.'}</p>
+          <p>${stage.task || 'Task: compare three study apps for a class presentation and build a table with sources.'}</p>
         </div>
         <div class="ctxw-timeline">${timeline}</div>
         ${status}
@@ -1629,62 +1629,62 @@
   const TRIAGE_CASES = [
     {
       id: 'stale',
-      title: 'Yesterday’s price',
-      symptom: 'A support assistant quotes last month’s refund window even though the policy changed yesterday.',
+      title: 'Last term’s deadline',
+      symptom: 'A study assistant says the final project is due last Friday, even though the teacher changed the deadline on the current course page.',
       causes: [
-        { id: 'cache', label: 'Stale cached context was injected', correct: true },
-        { id: 'tokens', label: 'The model ran out of tokens', correct: false },
-        { id: 'tone', label: 'The system prompt was too polite', correct: false }
+        { id: 'cache', label: 'Old saved information was used instead of the current course page', correct: true },
+        { id: 'tokens', label: 'The AI ran out of space', correct: false },
+        { id: 'tone', label: 'The instructions were too polite', correct: false }
       ],
       fixes: [
-        { id: 'refresh', label: 'Fetch current policy with version and timestamp checks', correct: true },
-        { id: 'longer', label: 'Add the old policy twice', correct: false },
-        { id: 'temperature', label: 'Raise the model temperature', correct: false }
+        { id: 'refresh', label: 'Fetch the current course page and check its date', correct: true },
+        { id: 'longer', label: 'Add the old deadline twice', correct: false },
+        { id: 'temperature', label: 'Make the AI sound more confident', correct: false }
       ]
     },
     {
       id: 'conflict',
-      title: 'Two policies at once',
-      symptom: 'The assistant cites both a 14-day and a 30-day return window and cannot decide which one governs.',
+      title: 'Two different deadlines',
+      symptom: 'The assistant shows both a 5-page and an 8-page project requirement and cannot tell which one to follow.',
       causes: [
-        { id: 'versions', label: 'Two conflicting policy versions were both included', correct: true },
-        { id: 'missing', label: 'No policy was retrieved', correct: false },
-        { id: 'tool', label: 'The tool schema was missing', correct: false }
+        { id: 'versions', label: 'Two versions of the assignment sheet were included', correct: true },
+        { id: 'missing', label: 'No assignment sheet was found', correct: false },
+        { id: 'tool', label: 'The tool list was missing', correct: false }
       ],
       fixes: [
-        { id: 'precedence', label: 'Keep one authoritative version and define precedence rules', correct: true },
-        { id: 'guess', label: 'Tell the model to pick randomly', correct: false },
-        { id: 'hide', label: 'Remove all citations', correct: false }
+        { id: 'precedence', label: 'Keep the newest sheet and say which source wins', correct: true },
+        { id: 'guess', label: 'Tell the AI to pick one at random', correct: false },
+        { id: 'hide', label: 'Remove all sources', correct: false }
       ]
     },
     {
       id: 'retrieval',
       title: 'Confident but off-topic',
-      symptom: 'The assistant answers using a library-hours page when asked about printing credit carry-over.',
+      symptom: 'The assistant answers a question about printing credit by using the library opening hours page.',
       causes: [
-        { id: 'query', label: 'A vague retrieval query returned irrelevant documents', correct: true },
-        { id: 'memory', label: 'The user’s memory was too accurate', correct: false },
-        { id: 'prompt', label: 'The output was too short', correct: false }
+        { id: 'query', label: 'A vague search returned a page that was not about the question', correct: true },
+        { id: 'memory', label: 'The student’s saved memory was too accurate', correct: false },
+        { id: 'prompt', label: 'The answer was too short', correct: false }
       ],
       fixes: [
-        { id: 'rewrite', label: 'Rewrite the query, rerank results and filter by relevance', correct: true },
-        { id: 'more', label: 'Always retrieve every document in the database', correct: false },
-        { id: 'disable', label: 'Disable source citations', correct: false }
+        { id: 'rewrite', label: 'Search with the exact question, rank the best pages and ignore unrelated ones', correct: true },
+        { id: 'more', label: 'Always show every page in the database', correct: false },
+        { id: 'disable', label: 'Turn off source links', correct: false }
       ]
     },
     {
       id: 'overflow',
       title: 'Rules forgotten',
-      symptom: 'After a very long transcript, the assistant ignores the rule that says “never invent citations.”',
+      symptom: 'After a very long chat, the study assistant ignores the rule to “never invent sources.”',
       causes: [
-        { id: 'truncate', label: 'Context overflow or truncation pushed key instructions out', correct: true },
-        { id: 'role', label: 'The assistant had no role name', correct: false },
-        { id: 'format', label: 'The output format was bulleted', correct: false }
+        { id: 'truncate', label: 'The chat got too long, so key rules were cut or pushed out', correct: true },
+        { id: 'role', label: 'The assistant had no name', correct: false },
+        { id: 'format', label: 'The answer used bullet points', correct: false }
       ],
       fixes: [
-        { id: 'compact', label: 'Compress history, pin critical rules and monitor token budget', correct: true },
-        { id: 'longer', label: 'Add more repeated conversation history', correct: false },
-        { id: 'ignore', label: 'Remove the citation rule', correct: false }
+        { id: 'compact', label: 'Shorten the chat, keep key rules at the top and watch the token budget', correct: true },
+        { id: 'longer', label: 'Add more old chat messages', correct: false },
+        { id: 'ignore', label: 'Remove the rule about sources', correct: false }
       ]
     }
   ];
@@ -1837,62 +1837,62 @@
   const CAPSTONE_DECISIONS = [
     {
       id: 'layers',
-      topic: 'Memory layers',
-      question: 'Which memory model should the assistant support?',
+      topic: 'Kinds of memory',
+      question: 'What should a study assistant remember?',
       options: [
-        { id: 'layered', label: 'Session memory plus persistent profile and project memory', correct: true },
-        { id: 'transcript', label: 'One giant transcript kept forever', correct: false },
-        { id: 'none', label: 'No memory between sessions', correct: false }
+        { id: 'layered', label: 'Short-term chat memory plus a lasting study profile and project facts', correct: true },
+        { id: 'transcript', label: 'One giant chat saved forever', correct: false },
+        { id: 'none', label: 'Nothing between chats', correct: false }
       ]
     },
     {
       id: 'write',
-      topic: 'Write policy',
-      question: 'What should get written to long-term memory?',
+      topic: 'What to save',
+      question: 'Which messages should become long-term memories?',
       options: [
-        { id: 'durable', label: 'Explicit “remember this” requests plus durable, high-value facts', correct: true },
-        { id: 'everything', label: 'Every message and every passing comment', correct: false },
-        { id: 'nothing', label: 'Nothing unless the user uploads a file', correct: false }
+        { id: 'durable', label: 'Facts the student asks it to remember and useful, lasting study facts', correct: true },
+        { id: 'everything', label: 'Every message and passing comment', correct: false },
+        { id: 'nothing', label: 'Nothing unless the student uploads a file', correct: false }
       ]
     },
     {
       id: 'retrieve',
-      topic: 'Retrieval',
-      question: 'How should stored memories be brought into context?',
+      topic: 'Finding memories',
+      question: 'How should saved memories be used in a new chat?',
       options: [
-        { id: 'relevance', label: 'Rank by relevance, recency and importance, then fit a small budget', correct: true },
-        { id: 'all', label: 'Always inject every saved memory', correct: false },
-        { id: 'random', label: 'Pick a few memories at random', correct: false }
+        { id: 'relevance', label: 'Pick the most relevant and recent facts that fit the space for this question', correct: true },
+        { id: 'all', label: 'Add every saved memory every time', correct: false },
+        { id: 'random', label: 'Choose a few memories at random', correct: false }
       ]
     },
     {
       id: 'update',
-      topic: 'Updates and conflicts',
-      question: 'What happens when a user changes a saved fact?',
+      topic: 'Updating facts',
+      question: 'What happens when a saved fact changes?',
       options: [
-        { id: 'replace', label: 'Update the existing fact with its source and timestamp', correct: true },
-        { id: 'duplicate', label: 'Keep both old and new facts side by side forever', correct: false },
-        { id: 'ignore', label: 'Ignore the new statement', correct: false }
+        { id: 'replace', label: 'Replace the old fact and record when it changed', correct: true },
+        { id: 'duplicate', label: 'Keep old and new facts side by side forever', correct: false },
+        { id: 'ignore', label: 'Ignore the new message', correct: false }
       ]
     },
     {
       id: 'forget',
       topic: 'Forgetting and control',
-      question: 'How should the assistant handle stale or unwanted memories?',
+      question: 'How should old or unwanted memories be handled?',
       options: [
-        { id: 'expire', label: 'Expire stale facts and let users view, edit or delete memories', correct: true },
+        { id: 'expire', label: 'Remove outdated facts and let students view, edit or delete saved memories', correct: true },
         { id: 'never', label: 'Never forget anything once stored', correct: false },
-        { id: 'silent', label: 'Delete memories silently without telling the user', correct: false }
+        { id: 'silent', label: 'Delete memories without telling the student', correct: false }
       ]
     },
     {
       id: 'assembly',
-      topic: 'Context assembly',
-      question: 'How should memories be combined with the rest of the prompt?',
+      topic: 'Putting it in the prompt',
+      question: 'How should saved memories fit into the prompt?',
       options: [
-        { id: 'budgeted', label: 'Pin system rules, inject a compact memory summary and respect the token budget', correct: true },
-        { id: 'append', label: 'Append memory after the output format with no limit', correct: false },
-        { id: 'replace', label: 'Replace system instructions with whatever memory is newest', correct: false }
+        { id: 'budgeted', label: 'Keep rules first, add a short memory summary and stay within the token budget', correct: true },
+        { id: 'append', label: 'Add memories after the answer format with no limit', correct: false },
+        { id: 'replace', label: 'Replace the instructions with the newest memory', correct: false }
       ]
     }
   ];
@@ -1920,11 +1920,11 @@
       const passed = unanswered.length === 0 && wrong.length === 0;
       let message = '';
       if (passed) {
-        message = 'Blueprint validated — your memory system covers storage, retrieval, updates, forgetting and budgeted context assembly.';
+        message = 'Blueprint checked — your memory plan covers what to save, finding it, updating it, forgetting and fitting it into the prompt.';
       } else if (unanswered.length) {
-        message = 'Choose an option for every design decision before validating the blueprint.';
+        message = 'Choose an option for every design decision before checking the blueprint.';
       } else {
-        message = 'Not quite — revisit: ' + wrong.join(', ') + '.';
+        message = 'Not quite — review: ' + wrong.join(', ') + '.';
       }
       return { passed: passed, message: message };
     }
@@ -1965,7 +1965,7 @@
         blueprint = `
           <div class="ctxw-blueprint" id="cap-blueprint">
             <span class="ctxw-kicker">Final blueprint</span>
-            <h3>Your AI Memory System</h3>
+            <h3>Your Study Memory System</h3>
             <ul class="ctxw-preview-list">${rows}</ul>
           </div>
         `;
@@ -1973,12 +1973,12 @@
 
       const feedback = state.checked
         ? `<div class="lumora-feedback ${state.passed ? 'lumora-feedback--success' : 'lumora-feedback--error'}" id="capstone-feedback" role="status">${esc(state.message)}</div>`
-        : '<div class="ctxw-status" id="capstone-feedback" role="status">Make every design decision, then validate your blueprint.</div>';
+        : '<div class="ctxw-status" id="capstone-feedback" role="status">Make every design decision, then check your blueprint.</div>';
 
       root.innerHTML = `
         <div class="ctxw-case-brief">
           <span class="ctxw-kicker">Project brief</span>
-          <p>${stage.scenario || 'Design the memory layer for an AI assistant that helps a user across many sessions.'}</p>
+          <p>${stage.scenario || 'Design the memory layer for a study assistant that helps a student across many chats.'}</p>
           ${requirements}
         </div>
         <div class="ctxw-decision-list">${cards}</div>
@@ -1986,7 +1986,7 @@
         ${blueprint}
         <div class="ctxw-actions">
           <button type="button" class="lumora-btn lumora-btn--outline lumora-btn--small" data-capstone-action="reset">Reset</button>
-          <button type="button" class="lumora-btn lumora-btn--primary lumora-btn--small" id="capstone-check" data-capstone-action="check">Validate blueprint</button>
+          <button type="button" class="lumora-btn lumora-btn--primary lumora-btn--small" id="capstone-check" data-capstone-action="check">Check blueprint</button>
         </div>
       `;
     }

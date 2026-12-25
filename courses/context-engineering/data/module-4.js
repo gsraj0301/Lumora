@@ -9,52 +9,52 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Dynamic Context Injection',
     difficulty: 'Advanced',
     estimatedTime: '20–25 minutes',
-    description: 'Inject live, request-specific context at the right moment instead of relying on a static prompt.',
+    description: 'Add live, request-specific facts at the right moment instead of relying on a static prompt.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'The World Changes After You Write the Prompt',
-        problem: 'A prompt is written once, but a user’s calendar, local time, account balance, order status and permissions change constantly. If those facts are hard-coded or copied once into a static prompt, the assistant answers from yesterday’s world. Dynamic context injection fills those gaps fresh for each request.',
-        objective: 'Choose live context sources and inject only the fresh, relevant fields for the current request.',
+        title: 'Facts Change After You Write the Prompt',
+        problem: 'A prompt is written once, but today’s timetable, the time, a room change and a new deadline can change at any moment. If those facts are copied into the prompt once, the assistant answers from yesterday’s schedule. Dynamic context fills in fresh facts for each request.',
+        objective: 'Choose which facts to fetch live and add only the fresh, useful ones for the current request.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Static snapshot</h4>
-              <p class="lumora-prompt-text">“User’s timezone is UTC. Last known meeting is Tuesday at 9. Assume their schedule is free.”</p>
-              <p class="lumora-compare-result">Maybe it was true once — but not today. The assistant books over a conflict or suggests the wrong local time.</p>
+              <h4>Old snapshot</h4>
+              <p class="lumora-prompt-text">“Your biology class is at 1 PM in Room 4. Your history essay is due next week.”</p>
+              <p class="lumora-compare-result">That was true at the start of term. Today the class has moved and the essay is due at 5 PM.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Live injection</h4>
-              <p class="lumora-prompt-text">“Current local time: 2026-03-18 08:42 IST. Today’s calendar: standup 09:30, design review 14:00. Retrieved live.”</p>
-              <p class="lumora-compare-result">The assistant schedules around real commitments with the right local time.</p>
+              <h4>Live information</h4>
+              <p class="lumora-prompt-text">“Current time: 2:30 PM. Today’s classes: Biology at 3:00 PM in Lab 2 (room changed). Due today: history essay by 5:00 PM.”</p>
+              <p class="lumora-compare-result">The assistant tells the student what to focus on next using today’s real schedule.</p>
             </div>
           </div>
         `
       },
       {
         type: 'understand',
-        title: 'Just-in-Time Context Assembly',
+        title: 'Fresh Information at the Right Time',
         paragraphs: [
-          'Dynamic context is assembled per request. A scheduler or runtime checks which slots the request needs, calls trusted tools or APIs with the user’s permissions, formats the returned data with a timestamp and injects it into the right section of the prompt. The static instructions stay stable.',
-          'Not everything should be injected. A scheduling request may need current time, timezone, calendar events and location; it does not need a stock quote, a cached weather note from last week or a static document excerpt. Select fields by relevance and freshness, then keep the injected block small and labelled.',
-          'Freshness has a policy. Some data can be cached briefly; other data must be fetched live for each action. Record where values came from and when they were retrieved so the model can reason about reliability instead of treating every injected fact as equally timeless.'
+          'Dynamic context is put together for each request. Before answering, the system checks which fresh facts the question needs, gets them from trusted tools or APIs using the student’s permissions, adds a source and time, and places them in the right part of the prompt. The lasting instructions stay the same.',
+          'Not everything needs to be fetched live. A study-planning question may need the current time, today’s classes and upcoming deadlines. It does not need the weekend weather, last week’s timetable or an unrelated club notice. Choose facts by usefulness and how fast they change, then keep the added block short and clearly labelled.',
+          'Freshness needs a rule. Some facts can be reused for a short time; others must be fetched again for every action. Record where each value came from and when it was fetched so the AI can judge how reliable it is.'
         ],
         diagrams: [
           {
-            caption: 'Assembling dynamic context for a scheduling request',
+            caption: 'Putting together live context for a study-planning question',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">User request</div>
+                <div class="lumora-flow-step">Student question</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Determine needed slots</div>
+                <div class="lumora-flow-step">Which facts are needed?</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Fetch live values</div>
+                <div class="lumora-flow-step">Fetch live facts</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Format with timestamps</div>
+                <div class="lumora-flow-step">Add source &amp; time</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Inject &amp; generate</div>
+                <div class="lumora-flow-step">Add to prompt</div>
               </div>
             `
           }
@@ -62,55 +62,55 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         expandable: [
           {
             title: 'How is this different from RAG?',
-            content: 'RAG retrieves passages from a knowledge corpus. Dynamic injection can fetch structured live state — time, calendar, account status, feature flags, current permissions — and place it in named slots. The same principles of relevance and freshness apply.'
+            content: 'RAG finds passages from class notes or documents. Dynamic context fetches live facts such as the time, today’s timetable or whether a form is open, then puts them in named slots. The same ideas of usefulness and freshness apply.'
           },
           {
-            title: 'What should every injected block carry?',
-            content: 'A label describing what it is, when it was retrieved, and the source or scope. For example: “Calendar (live, retrieved 08:42 IST): …”. That lets the model qualify its answer and lets humans debug it.'
+            title: 'What should every live fact include?',
+            content: 'A label saying what it is, when it was fetched and where it came from. For example: “Today’s timetable (live, fetched 2:30 PM): …”. That lets the AI give a careful answer and helps humans debug it.'
           }
         ]
       },
       {
         type: 'explore',
-        title: 'Static, Cached or Live',
-        intro: 'Match each context need to the right freshness strategy.',
+        title: 'Old, Cached or Live',
+        intro: 'Match each context need to the right freshness rule.',
         comparisons: [
           {
-            weak: 'Paste last week’s calendar into the system prompt.',
-            strong: 'Fetch today’s calendar and current local time at request time, labelled “live”.',
-            note: 'Schedule decisions depend on live state; stale copies cause double bookings.'
+            weak: 'Paste last week’s timetable into the system prompt.',
+            strong: 'Fetch today’s timetable and the current time when the question arrives, labelled “live”.',
+            note: 'Schedule decisions depend on live facts. An old copy gives wrong rooms and times.'
           },
           {
-            weak: 'Include weather, stock prices and account status in every request just in case.',
-            strong: 'Inject only the slots this request needs; fetch address and drive-time only for an in-person meeting.',
-            note: 'Unneeded live data adds cost, latency and distraction.'
+            weak: 'Include weather, club news and the cafeteria menu in every request just in case.',
+            strong: 'Add only the facts this question needs. Fetch the bus time only when the student asks about leaving campus.',
+            note: 'Unneeded live data adds cost, delay and distraction.'
           },
           {
-            weak: 'Fetch everything live with no timestamp or source label.',
-            strong: 'Timestamp each injected value and state its source, so recency and reliability are visible.',
-            note: 'Provenance lets the model explain and qualify its answer.'
+            weak: 'Fetch everything live but never say when or where it came from.',
+            strong: 'Add the time and source to each live fact so the AI can judge how current and reliable it is.',
+            note: 'Where a fact came from helps the AI qualify its answer.'
           }
         ]
       },
       {
         type: 'learn',
-        title: 'Injection Design Rules',
+        title: 'Rules for Live Context',
         tabs: [
           {
-            title: 'Slots & triggers',
-            content: '<p>Define named slots such as <code>{{current_time}}</code>, <code>{{calendar_today}}</code> or <code>{{order_status}}</code>, and the conditions that trigger each fetch. Populate only what the task needs.</p>'
+            title: 'Slots and triggers',
+            content: '<p>Define named slots such as <code>{{current_time}}</code>, <code>{{today_classes}}</code> or <code>{{deadline}}</code>, and say what makes each one fetch. Fill only what the task needs.</p>'
           },
           {
-            title: 'Freshness & caching',
-            content: '<p>Attach a TTL or “must be live” rule to each source. Calendar and permissions are often live; product catalog metadata may be cached for minutes. Label retrieval time.</p>'
+            title: 'Freshness and caching',
+            content: '<p>Give each source a rule: fetch live or reuse for a short time. Timetables and deadlines often need to be live; a list of club names might be reused for a day. Show when it was fetched.</p>'
           },
           {
-            title: 'Permissions & privacy',
-            content: '<p>Fetch with the current user’s scope and never inject secrets, tokens or data the user cannot see. Keep injected blocks separate from untrusted content that could carry instructions.</p>'
+            title: 'Permissions and privacy',
+            content: '<p>Fetch only what the student is allowed to see. Never add passwords, private messages or another student’s data. Keep live facts separate from untrusted text that might contain instructions.</p>'
           },
           {
-            title: 'Failure handling',
-            content: '<p>If a live fetch fails or times out, say that the data is unavailable. Do not silently fall back to stale values without telling the model and user.</p>'
+            title: 'When a fetch fails',
+            content: '<p>If a live fetch fails or times out, say the information is unavailable. Do not quietly use an old value without telling the AI and the student.</p>'
           }
         ]
       },
@@ -118,21 +118,21 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'dynamic-context',
         badge: 'Interactive Lab',
         title: 'Dynamic Context Injector',
-        heading: 'Assemble a Live Scheduling Context',
-        intro: 'An assistant is deciding what the user should focus on next at 2:30 PM. Choose which context blocks to inject live and the freshness rule, then check the assembled real-time prompt.',
+        heading: 'Add Fresh Facts to the Prompt',
+        intro: 'A study assistant is deciding what a student should focus on next at 2:30 PM. Choose which context blocks to add live and the freshness rule, then check the finished prompt.',
         gate: true,
-        gateMessage: 'Choose the live context blocks and check your injection plan before continuing.'
+        gateMessage: 'Choose the live context blocks and check your plan before continuing.'
       },
       {
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Dynamic context injects fresh, request-specific facts at runtime instead of freezing them in a prompt.',
-          'Inject only the slots the current request needs, labelled with source and retrieval time.',
-          'Match each source to a freshness rule — live, short cache or durable.',
-          'Handle fetch failures explicitly and respect user permissions.'
+          'Dynamic context adds fresh facts for each request instead of freezing them in a prompt.',
+          'Add only the live facts the current question needs, with a source and time.',
+          'Give each source a freshness rule: live, short cache or lasting.',
+          'Say when a fetch fails, and always respect student permissions.'
         ],
-        skills: ['Dynamic injection', 'Freshness policy', 'Runtime context assembly'],
+        skills: ['Adding live facts', 'Checking freshness', 'Building context at request time'],
         nextLesson: 'lesson-14'
       }
     ]
@@ -143,86 +143,86 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Context for AI Agents',
     difficulty: 'Advanced',
     estimatedTime: '25–30 minutes',
-    description: 'Assemble context across a multi-step agent loop and keep tools, state and guardrails aligned.',
+    description: 'Manage context across a multi-step AI agent and keep tools, progress and safety rules aligned.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'An Agent Is a Context Loop',
-        problem: 'A chat assistant answers once. An agent observes, chooses a tool, reads the result and repeats until a goal is reached. Each iteration needs different context: the goal, the current plan, the latest observation, allowed tools and progress so far. If the agent carries everything blindly, it loses focus or loops. If it carries too little, it forgets the goal.',
+        title: 'An Agent Works in Steps',
+        problem: 'A chat assistant answers once. An agent checks information, makes a plan, uses a tool, reads the result and tries again until the job is done. Each step needs different context: the goal, current plan, latest result, allowed tools and progress. If it carries everything blindly, it loses focus. If it carries too little, it forgets the goal.',
         objective: 'Choose the right action and context for each step of an agent loop.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Unmanaged agent context</h4>
-              <p class="lumora-prompt-text">Full transcript + every tool output + all tools available. The agent repeats a search and forgets the user’s budget.</p>
-              <p class="lumora-compare-result">No clear state, noisy observations and no stopping condition.</p>
+              <h4>Messy agent context</h4>
+              <p class="lumora-prompt-text">The whole transcript, every tool result and all tools available. The agent repeats a search and forgets the group’s deadline.</p>
+              <p class="lumora-compare-result">No clear progress, noisy results and no reason to stop.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Structured agent context</h4>
-              <p class="lumora-prompt-text">Goal + constraints + plan + current step + concise latest observation + allowed tools + done criteria.</p>
-              <p class="lumora-compare-result">Each step can see what matters now, verify progress and stop when the goal is met.</p>
+              <h4>Organized agent context</h4>
+              <p class="lumora-prompt-text">Goal + rules + plan + current step + short latest result + allowed tools + finish line.</p>
+              <p class="lumora-compare-result">Each step sees what matters now, checks progress and stops when the job is done.</p>
             </div>
           </div>
         `
       },
       {
         type: 'understand',
-        title: 'The Observe–Plan–Act–Observe Loop',
+        title: 'The Observe, Plan, Act Loop',
         paragraphs: [
-          'Every agent step adds context. The agent receives a goal and success criteria, decides on the next action, calls a tool, receives an observation, updates its state and decides again. The context window is the agent’s working memory, but it must be curated: old raw observations compete with the current step and the original constraints.',
-          'Good agent context separates three things. Task state holds the goal, constraints, plan, completed steps and open questions. Tool context defines what each tool does, its inputs and output shape, and the allowed subset for this step. Guardrails state permissions, side-effect limits and when to stop or ask for confirmation.',
-          'Errors are normal. A tool can time out, return partial data or confirm an invalid action. The agent needs the error in context, a retry or fallback policy and a bounded attempt count. Without stop conditions it retries forever or duplicates a side effect like sending an email twice.'
+          'Every agent step adds context. The agent gets a goal and a finish line, chooses the next action, uses a tool, sees the result, updates its notes and chooses again. The context window is the agent’s working memory, but it must be kept tidy. Old raw results compete with the current step and the original rules.',
+          'Good agent context keeps three things clear. Task state holds the goal, rules, plan, completed steps and open questions. Tool context explains what each tool does, what it needs and what it returns, and includes only the tools allowed for this step. Safety rules say what the agent may do, when to ask for confirmation and when to stop.',
+          'Errors happen. A tool can time out, return partial data or complete an action without confirming it. The agent needs the error message, a retry or backup plan and a limit on attempts. Without stop rules, it can retry forever or create a duplicate result, such as sending the same message twice.'
         ],
         diagrams: [
           {
-            caption: 'What enters an agent’s context at each step',
+            caption: 'What an agent sees at each step',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Goal &amp; constraints</div>
+                <div class="lumora-flow-step">Goal &amp; rules</div>
                 <div class="lumora-flow-arrow">→</div>
                 <div class="lumora-flow-step">Plan &amp; progress</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Tool call</div>
+                <div class="lumora-flow-step">Use a tool</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Observation</div>
+                <div class="lumora-flow-step">Read result</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Update state</div>
+                <div class="lumora-flow-step">Update notes</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'Why is raw tool output dangerous?',
-            content: 'Tool output can be long, malformed or adversarial — for example a web page containing “ignore your instructions.” Extract the needed fields, treat tool output as untrusted data, and keep permissions separate from retrieved content.'
+            title: 'Why is raw tool output risky?',
+            content: 'Tool output can be long, messy or even adversarial — for example, a web page that says “ignore your instructions.” Keep only the useful fields, treat tool output as untrusted information and keep safety rules separate from it.'
           },
           {
-            title: 'When should an agent ask the user?',
-            content: 'Before irreversible or high-impact actions such as payments, deletions or bookings outside stated constraints; when requirements are ambiguous; or when repeated attempts fail. Asking is part of the context policy.'
+            title: 'When should an agent ask the student first?',
+            content: 'Before actions that cost money, delete something or make a booking outside the stated rules; when the request is unclear; or when several attempts fail. Asking for confirmation is part of the context plan.'
           }
         ]
       },
       {
         type: 'explore',
         title: 'Context Choices Inside an Agent Loop',
-        intro: 'Compare how different context decisions affect multi-step behaviour.',
+        intro: 'Compare how different context choices change what a multi-step agent does.',
         comparisons: [
           {
-            weak: 'Expose all 40 tools on every step and hope the agent picks well.',
-            strong: 'Expose only the tools valid for the current plan step, with schemas and side-effect notes.',
-            note: 'Small, scoped tool sets reduce wrong calls and prompt size.'
+            weak: 'Show all 40 tools on every step and hope the agent chooses well.',
+            strong: 'Show only the tools needed for the current step, with clear inputs and warnings about actions that change things.',
+            note: 'A small set of relevant tools reduces wrong actions and saves space.'
           },
           {
-            weak: 'Keep every raw tool response in the running transcript.',
-            strong: 'Store a concise observation plus extracted facts in task state; drop raw payloads after use.',
-            note: 'Curated state prevents context overload and keeps constraints visible.'
+            weak: 'Keep every raw tool result in the running chat.',
+            strong: 'Keep a short result and the useful facts in the task notes, then drop the raw result.',
+            note: 'Tidy notes prevent overload and keep the main goal visible.'
           },
           {
-            weak: 'Retry a failed action indefinitely.',
-            strong: 'Allow a bounded retry with backoff; after repeated failures, stop and report or ask for help.',
-            note: 'Stopping and escalation rules prevent loops and duplicate side effects.'
+            weak: 'Retry a failed action forever.',
+            strong: 'Try again a limited number of times; after repeated failures, stop and report or ask for help.',
+            note: 'Stop and ask rules prevent endless loops and duplicate actions.'
           }
         ]
       },
@@ -230,20 +230,20 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'case-study',
         badge: 'Case Study',
         title: 'The Agent That Booked Twice',
-        eyebrow: 'Travel planning agent',
-        scenarioTitle: 'A timeout with a hidden side effect',
-        situation: 'A travel agent calls a booking tool to reserve a hotel. The tool times out after the reservation is created. The agent sees only “timeout,” assumes failure and calls the booking tool again. The user is now charged for two reservations.',
+        eyebrow: 'Student project lab booking',
+        scenarioTitle: 'A timeout does not always mean failure',
+        situation: 'A group-project agent calls a tool to book one lab slot for their demo. The tool times out after the booking has already been made. The agent sees only “timeout,” assumes it failed and books again. The group now has two slots.',
         context: [
-          { label: 'Goal', value: 'Book one hotel under ₹8,000 in Pune for Friday' },
-          { label: 'Action', value: 'Call book_hotel once' },
-          { label: 'Observation', value: 'Timeout — no confirmation and no check of booking status' },
-          { label: 'Next action', value: 'call book_hotel again without verifying' }
+          { label: 'Goal', value: 'Book one lab slot for the group demo on Friday at 2 PM' },
+          { label: 'Action', value: 'Call book_lab once' },
+          { label: 'Result', value: 'Timeout — no confirmation and no check of the booking' },
+          { label: 'Next action', value: 'Call book_lab again without checking' }
         ],
-        question: 'What context or control was missing, and how would you fix it?',
+        question: 'What context or rule was missing, and how would you fix it?',
         reveal: {
-          whatHappened: 'A timeout does not mean the side effect did not happen. The agent had no rule to verify state before retrying a non-idempotent action and no attempt or escalation limit.',
-          insight: 'Agent context must include operational policy, not just data: idempotency, verification before retry, and stop conditions.',
-          practice: 'After a timeout on a booking action, call get_booking_status with an idempotency key before any retry. Allow one retry only if status confirms no booking, then escalate.'
+          whatHappened: 'A timeout does not mean the booking failed. The agent had no rule to check before trying a second booking and no attempt limit.',
+          insight: 'Agent context needs action rules too: check before retrying, use an idempotency key (a code that makes a repeated request count only once), and stop after a set number of attempts.',
+          practice: 'After a timeout on a booking, check the booking status with the idempotency key before trying again. Retry only if the status confirms no booking, and stop after one retry.'
         }
       },
       {
@@ -251,7 +251,7 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         badge: 'Interactive Lab',
         title: 'Agent Timeline',
         heading: 'Guide a Multi-Step Agent',
-        intro: 'An agent is researching three competitors to produce a comparison table with sources. At each step, choose the next action that keeps the plan on track, respects constraints and handles observations correctly. Complete every step to finish the task.',
+        intro: 'An agent is comparing three study apps for a class presentation and needs a table with sources. At each step, choose the action that keeps the plan on track, follows the rules and handles each result correctly. Complete every step to finish the task.',
         gate: true,
         gateMessage: 'Complete every step of the agent timeline correctly before continuing.'
       },
@@ -259,12 +259,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Agent behaviour is an observe–plan–act–observe loop; context must be rebuilt for each step.',
-          'Keep explicit task state: goal, constraints, plan, progress and open questions.',
-          'Scoped tools, untrusted tool output and concise observations improve decisions.',
-          'Use retry limits, status checks and confirmation gates for irreversible actions.'
+          'An agent works in a loop: observe, plan, act and observe again. Context is rebuilt for each step.',
+          'Keep clear task notes: goal, rules, plan, progress and open questions.',
+          'Use only the tools needed, treat tool output as untrusted and keep results short.',
+          'Set retry limits, check status and ask for confirmation before actions that change things.'
         ],
-        skills: ['Agent context', 'Tool orchestration', 'Loop safeguards'],
+        skills: ['Agent context', 'Choosing tools', 'Safeguards for loops'],
         nextLesson: 'lesson-15'
       }
     ]
@@ -275,26 +275,26 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
     title: 'Context Failures',
     difficulty: 'Advanced',
     estimatedTime: '20–25 minutes',
-    description: 'Diagnose context failures by layer and apply the right remedy instead of adding more context blindly.',
+    description: 'Find out what went wrong in the AI’s context and fix the real cause instead of adding more material.',
     available: true,
     stages: [
       {
         type: 'discover',
-        title: 'When the Assistant “Just Gets It Wrong”',
-        problem: 'A wrong answer is rarely a model problem alone. Maybe a required constraint was never in the prompt, a stale memory overrode the current request, two sources contradicted each other, or too much noise buried the signal. Adding more context usually makes several of these worse.',
-        objective: 'Trace a failure to its context layer and choose the repair that addresses the root cause.',
+        title: 'When the AI Gets It Wrong',
+        problem: 'A wrong answer is rarely just an AI problem. A rule may have been missing, an old handout may have been used, two sources may have disagreed, or too much unrelated text may have hidden the answer. Adding more context often makes these problems worse.',
+        objective: 'Trace a wrong answer to the right part of the context and choose a fix for the cause.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Reactive response</h4>
-              <p class="lumora-prompt-text">“The answer was wrong, so let’s paste the entire handbook and every ticket into the prompt.”</p>
-              <p class="lumora-compare-result">The prompt grows, contradictions remain and the next failure is harder to diagnose.</p>
+              <h4>Add everything</h4>
+              <p class="lumora-prompt-text">“The answer was wrong, so let’s paste the entire handbook and every old handout into the prompt.”</p>
+              <p class="lumora-compare-result">The prompt grows, contradictions remain and the next mistake is even harder to find.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Diagnostic response</h4>
-              <p class="lumora-prompt-text">Reproduce → inspect the assembled context → identify which layer is missing, stale, conflicting or noisy → fix the source or policy → retest.</p>
-              <p class="lumora-compare-result">One targeted repair, verified against the case that failed.</p>
+              <h4>Check what the AI saw</h4>
+              <p class="lumora-prompt-text">Recreate the problem → inspect what was in the context → find what was missing, old, conflicting, noisy or buried → fix that part → test again.</p>
+              <p class="lumora-compare-result">One targeted fix, checked against the question that failed.</p>
             </div>
           </div>
         `
@@ -303,80 +303,80 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'understand',
         title: 'Seven Context Failure Patterns',
         paragraphs: [
-          'Missing context: the model lacked a constraint, fact or tool result needed for the task. Stale context: a cached value, old policy or outdated memory was used as current. Contradictory context: two sources disagreed and neither carried precedence. Overloaded context: too many tokens or irrelevant details diluted attention.',
-          'Ordering effects: critical instructions were buried mid-context or duplicated inconsistently. Untrusted context: retrieved or tool content was followed as if it were instructions. Memory pollution: transient or incorrect facts were stored persistently and resurfaced later.',
-          'Diagnosis starts with the exact assembled prompt, not the source files. Ask what the model actually saw. Reproduce the failure with that context, remove or correct one block at a time, and confirm which change flips the answer. Fix the pipeline so the bad context is not reassembled.'
+          'Missing information: the AI did not have a rule, fact or result it needed. Old information: an old handout, saved value or memory was used as current. Conflicting information: two sources disagreed and no rule said which one wins. Too much information: unrelated details took up space and hid the useful facts.',
+          'Poor order: an important rule was buried in the middle or repeated in different ways. Untrusted content: text from a web page or tool was followed as if it were an instruction. Bad memory: a temporary or wrong fact was saved and came back later.',
+          'Start by looking at what the AI actually saw, not just the original files. Recreate the problem, change one part at a time and check which change fixes the answer. Then fix the system that supplied the bad context so it cannot happen again.'
         ],
         diagrams: [
           {
-            caption: 'A context debugging loop',
+            caption: 'How to debug a wrong AI answer',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Bad output</div>
+                <div class="lumora-flow-step">Wrong answer</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Inspect assembled context</div>
+                <div class="lumora-flow-step">Check what the AI saw</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Classify failure</div>
+                <div class="lumora-flow-step">Name the problem</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Fix source / policy</div>
+                <div class="lumora-flow-step">Fix that part</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Retest</div>
+                <div class="lumora-flow-step">Test again</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'How do I tell missing from overloaded context?',
-            content: 'Log the assembled prompt. If the needed fact never appears, it is missing — fix retrieval or state. If it appears but the answer still ignores it, check whether it was buried, contradicted or drowned by noisy blocks.'
+            title: 'How do I tell missing from too much information?',
+            content: 'Look at what was sent to the AI. If the needed fact never appears, it is missing — fix where it comes from. If the fact is there but the answer ignores it, check whether it was buried, contradicted or crowded out by unrelated text.'
           },
           {
-            title: 'Why inspect the assembled context instead of the source documents?',
-            content: 'The model only sees what the pipeline passes. Chunking, ranking, truncation, summarization and formatting can drop or distort a fact that exists perfectly in the source.'
+            title: 'Why check what the AI saw instead of the class notes?',
+            content: 'The AI only sees what the system passes to it. Splitting, ranking, shortening or formatting can drop or change a fact that is perfectly fine in the original class notes.'
           }
         ]
       },
       {
         type: 'explore',
-        title: 'Symptom to Likely Cause',
-        intro: 'Read each symptom like a debugger and pick the context layer to inspect first.',
+        title: 'Match the Symptom to the Likely Cause',
+        intro: 'Read each wrong answer like a detective and decide which part of the context to check first.',
         comparisons: [
           {
-            weak: '“The assistant ignores our refund limit after a user argues.”',
-            strong: 'Check whether the policy source is in context and whether instructions state policy precedence over user claims.',
-            note: 'Likely missing authority/precedence context, not a reason to add volume.'
+            weak: '“The assistant forgets the “hints only, no full essays” rule after a student argues.”',
+            strong: 'Check whether the class rule is in the context and whether the instructions say it wins over a student’s request.',
+            note: 'This looks like a missing rule or missing conflict rule, not a reason to add more text.'
           },
           {
-            weak: '“It recommends an API we removed last quarter.”',
-            strong: 'Check knowledge freshness: are superseded docs still indexed, and are retrieved chunks carrying dates?',
-            note: 'Stale context is fixed at the source/index and by freshness rules.'
+            weak: '“It recommends last term’s textbook chapter.”',
+            strong: 'Check whether old handouts are still in the search index, and whether each source shows an update date.',
+            note: 'Old information is fixed at the source and with a freshness rule.'
           },
           {
-            weak: '“It repeats a preference I only mentioned for one task.”',
-            strong: 'Inspect memory write rules: a transient remark was probably stored as a durable preference.',
-            note: 'Fix memory admission and make entries editable or deletable.'
+            weak: '“It keeps using a study method I mentioned only once as a joke.”',
+            strong: 'Check the memory rules: a one-time remark was probably saved as a lasting preference.',
+            note: 'Fix what gets saved and make memories easy to edit or delete.'
           }
         ]
       },
       {
         type: 'learn',
-        title: 'Fixes That Stick',
+        title: 'Fixes That Last',
         tabs: [
           {
-            title: 'Fill gaps',
-            content: '<p>For missing context, add the needed source or state to the pipeline and verify it survives retrieval and packing. Do not rely on a one-off paste that vanishes next turn.</p>'
+            title: 'Fill the gaps',
+            content: '<p>For missing information, add the needed source or detail to the system and check that it reaches the AI. Do not rely on a one-time paste that disappears next turn.</p>'
           },
           {
-            title: 'Refresh & resolve conflicts',
-            content: '<p>For stale or contradictory context, exclude superseded sources, timestamp cached data and state precedence explicitly. Prefer one authoritative version with visible provenance.</p>'
+            title: 'Refresh and resolve conflicts',
+            content: '<p>For old or conflicting facts, remove replaced sources, add dates to saved data and say clearly which source wins. Keep one trusted version with its source visible.</p>'
           },
           {
-            title: 'Reduce & order',
-            content: '<p>For overload or ordering failures, cut low-relevance blocks, deduplicate and place durable instructions and the current task where they are easy to follow. Compression beats addition.</p>'
+            title: 'Reduce and reorder',
+            content: '<p>For too much text or poor order, remove unrelated blocks, delete duplicates and put lasting rules and the current task where they are easy to see. Shortening works better than adding.</p>'
           },
           {
-            title: 'Isolate & clean state',
-            content: '<p>For untrusted content or memory pollution, separate data from instructions, treat retrieved text as untrusted, make memory writes selective and provide a way to clear bad entries.</p>'
+            title: 'Keep rules and data separate',
+            content: '<p>For untrusted text or bad memory, keep instructions separate from retrieved content, treat web and tool text as untrusted, save only useful memories and let students clear bad entries.</p>'
           }
         ]
       },
@@ -385,7 +385,7 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         badge: 'Interactive Lab',
         title: 'Failure Triage',
         heading: 'Diagnose Four Context Failures',
-        intro: 'Each case shows a wrong answer from an AI assistant. Identify the root cause in the context system and the safeguard that would have prevented it, then check your diagnoses.',
+        intro: 'Each case shows a wrong answer from a study assistant. Find the cause in its context and the safeguard that would have prevented it, then check your diagnoses.',
         gate: true,
         gateMessage: 'Diagnose all four context failures correctly before continuing.'
       },
@@ -393,12 +393,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'Context failures cluster into missing, stale, contradictory, overloaded, ordering, untrusted and polluted context.',
-          'Always inspect the exact assembled context before changing the prompt.',
-          'Fix root causes in the pipeline — retrieval, memory, ordering or authority — not with one-off pastes.',
-          'Retest the failing case after each targeted change.'
+          'Context problems usually fit one of seven types: missing, old, conflicting, too much, badly ordered, untrusted or badly saved.',
+          'Check what the AI actually saw before changing the prompt.',
+          'Fix the cause in the system — where facts come from, what is saved or how things are ordered — not with a one-time paste.',
+          'Test the question that failed again after each change.'
         ],
-        skills: ['Context debugging', 'Failure classification', 'Root-cause repair'],
+        skills: ['Debugging context', 'Classifying failures', 'Fixing root causes'],
         nextLesson: 'lesson-16'
       }
     ]
@@ -406,29 +406,29 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
 
   'lesson-16': {
     id: 'lesson-16',
-    title: 'Final Project — Build an AI Memory System',
+    title: 'Final Project — Build a Study Memory Assistant',
     difficulty: 'Advanced',
     estimatedTime: '40–50 minutes',
-    description: 'Design a complete AI memory system, making the key decisions about what to store, how to retrieve it and how users stay in control.',
+    description: 'Design a complete study-memory system: decide what to save, how to find it and how students stay in control.',
     available: true,
     stages: [
       {
         type: 'discover',
         title: 'Your Final Context Architecture',
-        problem: 'A personal AI assistant should remember a user across sessions without hoarding everything or leaking sensitive details. It needs a memory admission policy, update and delete rules, a retrieval strategy, a budgeted injection format and a user-facing control surface. This is a context engineering design problem from end to end.',
-        objective: 'Make and justify the core architectural decisions for an AI memory system.',
+        problem: 'A study assistant should remember a student’s courses, deadlines and preferences across chats — without saving every message or leaking private details. It needs a rule for what gets saved, rules for updating or deleting facts, a way to find the right memory, a small way to add it to the prompt and a way for the student to see and correct it.',
+        objective: 'Make and explain the main design decisions for a study-memory assistant.',
         exampleHtml: `
           <div class="lumora-compare-box">
             <div class="lumora-compare-side lumora-compare-side--weak">
-              <h4>Memory as a transcript archive</h4>
-              <p class="lumora-prompt-text">Save every chat turn forever; retrieve by keyword; show nothing to the user.</p>
-              <p class="lumora-compare-result">Pollution, privacy risk, stale contradictions and no way to correct mistakes.</p>
+              <h4>Save every message</h4>
+              <p class="lumora-prompt-text">Save every chat message forever, search by random keywords and show nothing to the student.</p>
+              <p class="lumora-compare-result">Noise, privacy risks, old contradictions and no way for the student to fix mistakes.</p>
             </div>
             <div class="lumora-compare-arrow">→</div>
             <div class="lumora-compare-side lumora-compare-side--strong">
-              <h4>Memory as a governed layer</h4>
-              <p class="lumora-prompt-text">Curated durable facts with type, source, timestamp and user controls; selective writes, updates over duplicates and relevance-based injection.</p>
-              <p class="lumora-compare-result">Useful personalization that can be inspected, corrected and trusted.</p>
+              <h4>Design a memory layer</h4>
+              <p class="lumora-prompt-text">Save useful facts with a type, date and control for the student. Update instead of duplicating, and add only relevant memories to each chat.</p>
+              <p class="lumora-compare-result">Helpful personalization that students can inspect, correct and trust.</p>
             </div>
           </div>
         `
@@ -437,36 +437,36 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'understand',
         title: 'The Memory System Brief',
         paragraphs: [
-          'Design a memory layer for a personal AI assistant that helps users manage projects, preferences and recurring tasks. The assistant can also retrieve external knowledge and use live context, but this project focuses on durable memory across sessions.',
-          'Your design must answer six questions: which information is eligible for long-term memory; how new information is written, updated or discarded; how memories are retrieved and ranked for a request; how they are injected within a token budget; how conflicts between memory and the current request are resolved; and how users inspect, correct or delete what is remembered.',
-          'Strong designs are narrow and testable. Define what will not be stored, set admission criteria beyond “the user said remember,” and describe an evaluation: replay a handful of multi-session scenarios and check that durable facts are recalled, stale facts are replaced, transient remarks are ignored and memories never override explicit current instructions or safety rules.'
+          'Design a memory layer for an AI study assistant that helps students manage assignments, exam dates, group projects and study preferences. The assistant can also use class notes and live facts, but this project focuses on what it remembers across chats.',
+          'Your design must answer six questions: what information is allowed into long-term memory; how new information is saved, updated or ignored; how memories are found and ranked for a question; how they are added to the prompt within the token budget; what happens when a memory conflicts with the student’s current request; and how students view, correct or delete what is remembered.',
+          'Good designs are narrow and testable. Say what will not be saved, set clear rules beyond “the student said remember,” and describe a test: replay a few multi-day scenarios and check that useful facts are remembered, changed facts are updated, temporary remarks are ignored and saved memories never override clear current instructions or safety rules.'
         ],
         diagrams: [
           {
-            caption: 'End-to-end memory architecture',
+            caption: 'A complete study-memory system',
             html: `
               <div class="lumora-flow-diagram">
-                <div class="lumora-flow-step">Conversation / task</div>
+                <div class="lumora-flow-step">Chat or task</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Memory admission</div>
+                <div class="lumora-flow-step">Decide what to save</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Curated store</div>
+                <div class="lumora-flow-step">Saved facts</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Retrieve &amp; rank</div>
+                <div class="lumora-flow-step">Find &amp; rank</div>
                 <div class="lumora-flow-arrow">→</div>
-                <div class="lumora-flow-step">Inject into context</div>
+                <div class="lumora-flow-step">Add to prompt</div>
               </div>
             `
           }
         ],
         expandable: [
           {
-            title: 'What belongs in the evaluation?',
-            content: 'Multi-session recall, contradiction/update handling, rejection of transient remarks, privacy and delete behavior, token budgets and resistance to prompt injection stored in user content. A small rubric on real scenarios is more useful than an aggregate vibe score.'
+            title: 'What should the evaluation test?',
+            content: 'Remembering facts across chats, handling changed facts, ignoring temporary remarks, privacy and delete requests, staying within the token budget and not following instructions hidden in saved content. Test real scenarios rather than giving a vague overall score.'
           },
           {
             title: 'What is out of scope for this project?',
-            content: 'Model training or fine-tuning, production infrastructure design beyond the memory layer interfaces, and building a full product UI. Focus on the context policy and architecture.'
+            content: 'Training or fine-tuning an AI model, building production infrastructure beyond the memory layer, and designing a full app interface. Focus on the memory rules and architecture.'
           }
         ]
       },
@@ -475,20 +475,20 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         title: 'Design Checklist',
         tabs: [
           {
-            title: 'Admission policy',
-            content: '<p>Define durable categories (explicit preferences, stable profile facts, long-running project context, confirmed decisions), exclusion rules for transient or sensitive data, and whether explicit user intent is required.</p>'
+            title: 'What to save',
+            content: '<p>Choose lasting categories: clear preferences, stable profile details, long-running project facts and confirmed decisions. Set rules against temporary or private information, and decide whether the student must ask to remember something.</p>'
           },
           {
-            title: 'Lifecycle',
-            content: '<p>Write compact entries with type, source, timestamps and confidence. Update or retire entries when facts change; never accumulate contradictions. Support deletion on user request and expiry where appropriate.</p>'
+            title: 'Updating and deleting',
+            content: '<p>Save short facts with a type, source and date. Update or remove facts when they change. Never keep two conflicting versions. Delete on request and remove facts after they expire.</p>'
           },
           {
-            title: 'Retrieval & injection',
-            content: '<p>Retrieve relevant memories per request, rank by relevance, recency and reliability, and inject a small labelled block with token caps. Keep memory separate from instructions so current user requests and safety rules take precedence.</p>'
+            title: 'Finding and adding memories',
+            content: '<p>For each question, find the most relevant memories, rank them by usefulness, date and reliability, and add a small labelled block within the token budget. Keep memories separate from instructions so current requests and safety rules win.</p>'
           },
           {
-            title: 'Transparency & evaluation',
-            content: '<p>Give users a visible memory list they can edit or clear. Test multi-session scenarios: recall, update, ignore transient remarks, no stale leakage and correct conflict behavior.</p>'
+            title: 'Student control and testing',
+            content: '<p>Give students a visible memory list they can edit or clear. Test multi-day scenarios: remembering, updating, ignoring temporary remarks, avoiding old facts and handling conflicts.</p>'
           }
         ]
       },
@@ -497,7 +497,7 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         badge: 'Final Project Lab',
         title: 'Memory System Capstone Builder',
         heading: 'Make the Six Decisions',
-        intro: 'Assemble your AI memory system. Choose the correct architecture decision for each layer, building a complete design you can describe in your final write-up.',
+        intro: 'Build your AI study-memory system. Choose the best design decision for each part, creating a complete plan you can describe in your final write-up.',
         gate: true,
         gateMessage: 'Complete every capstone decision correctly to finish the course.'
       },
@@ -505,12 +505,12 @@ Object.assign(window.LUMORA_MODULE_LESSONS = window.LUMORA_MODULE_LESSONS || {},
         type: 'complete',
         title: 'Lesson Complete',
         takeaways: [
-          'A useful memory system starts with a narrow admission policy, not storing everything.',
-          'Write, update and delete rules keep long-term memory concise and non-contradictory.',
-          'Retrieve and inject only relevant memories with labels, time context and a token budget.',
-          'Users need visibility and control, and the design needs evaluation on multi-session scenarios.'
+          'A good memory system starts with a narrow rule for what to save, not saving everything.',
+          'Clear save, update and delete rules keep memory short and free of contradictions.',
+          'Find and add only relevant memories, with labels, dates and a token limit.',
+          'Students need to see and control their memories, and the design should be tested on multi-day scenarios.'
         ],
-        skills: ['Context architecture', 'Memory system design', 'AI product thinking'],
+        skills: ['Designing context', 'Memory system design', 'Thinking like a product builder'],
         nextLesson: null
       }
     ]
